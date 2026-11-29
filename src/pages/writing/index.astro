@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const byYear = new Map<number, typeof posts>();
+for (const post of posts) {
+  const year = post.data.date.getFullYear();
+  const list = byYear.get(year) ?? [];
+  list.push(post);
+  byYear.set(year, list);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+---
+
+<BaseLayout title="Writing" description="Essays and technical notes by Ariel Caplan.">
+  <section class="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+    <div class="pb-6 border-b" style="border-color: var(--border);">
+      <h1 class="font-serif-display text-3xl sm:text-4xl font-normal" style="color: var(--ink);">
+        Writing
+      </h1>
+    </div>
+
+    <div class="divide-y" style="border-color: var(--border);">
+      {years.map((year) => (
+        <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8" style="border-color: var(--border);">
+          <div class="md:col-span-2">
+            <h2 class="font-mono-code text-sm font-medium sticky top-24" style="color: var(--accent);">
+              {year}
+            </h2>
+          </div>
+
+          <div class="md:col-span-10 space-y-5">
+            {(byYear.get(year) ?? []).map((post) => (
+              <a
+                href={`/writing/${post.id}/`}
+                class="sleek-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 sm:gap-5 group"
+              >
+                {post.data.coverImage && (
+                  <div class="hidden sm:block w-32 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border" style="border-color: var(--border);">
+                    <img
+                      src={post.data.coverImage}
+                      alt={post.data.coverAlt || post.data.title}
+                      class="thumb-zoom w-full h-full object-cover block"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-mono-code mb-1" style="color: var(--subtle);">
+                    {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                  </div>
+                  <h3 class="font-serif-display text-lg sm:text-xl font-normal group-hover:underline leading-snug" style="color: var(--ink);">
+                    {post.data.title}
+                  </h3>
+                  {post.data.description && (
+                    <p class="text-xs sm:text-sm leading-relaxed mt-1" style="color: var(--muted);">
+                      {post.data.description}
+                    </p>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

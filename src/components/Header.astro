@@ -1,0 +1,141 @@
+---
+import { siteConfig } from '../config/site';
+---
+
+<header class="sticky top-0 z-30 border-b backdrop-blur-md" style="border-color: var(--border); background-color: color-mix(in srgb, var(--bg) 90%, transparent);">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+    <a href="/" class="inline-flex items-center gap-2.5 group">
+      <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold tracking-tight transition-transform duration-200 group-hover:scale-105" style="background-color: var(--accent); color: var(--accent-ink);">
+        AC
+      </span>
+      <span class="font-serif-display text-lg font-medium tracking-tight" style="color: var(--ink);">
+        {siteConfig.title}
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Main navigation">
+      <a href="/writing/" class="hover:opacity-75 transition-opacity" style="color: var(--muted);">Writing</a>
+      <a href="/talks/" class="hover:opacity-75 transition-opacity" style="color: var(--muted);">Speaking</a>
+      <a href="/about/" class="hover:opacity-75 transition-opacity" style="color: var(--muted);">About</a>
+
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Toggle light or dark theme"
+        class="p-2 rounded-full border transition-opacity hover:opacity-80 cursor-pointer"
+        style="border-color: var(--border); background-color: var(--surface-card); color: var(--muted);"
+      >
+        <svg class="theme-icon-sun w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon-moon w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <button
+        type="button"
+        data-open-say-hi
+        class="sleek-btn px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer"
+        style="background-color: var(--accent); color: var(--accent-ink);"
+      >
+        Contact
+      </button>
+    </nav>
+
+    <!-- Mobile controls: theme toggle + icon-only hamburger (zero "Menu" text) -->
+    <div class="flex md:hidden items-center gap-2">
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Toggle light or dark theme"
+        class="p-2 rounded-lg border cursor-pointer"
+        style="border-color: var(--border); background-color: var(--surface-card); color: var(--muted);"
+      >
+        <svg class="theme-icon-sun w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="theme-icon-moon w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+        class="p-2 rounded-lg border cursor-pointer"
+        style="border-color: var(--border); background-color: var(--surface-card); color: var(--ink);"
+      >
+        <svg id="hamburger-open-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="hamburger-close-icon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <nav id="mobile-menu-drawer" class="hidden md:hidden px-5 py-4 border-t flex-col items-start gap-3" style="border-color: var(--border); background-color: var(--surface);" aria-label="Mobile navigation">
+    <a href="/writing/" class="text-sm font-medium py-1" style="color: var(--ink);">Writing</a>
+    <a href="/talks/" class="text-sm font-medium py-1" style="color: var(--ink);">Speaking</a>
+    <a href="/about/" class="text-sm font-medium py-1" style="color: var(--ink);">About</a>
+    <button
+      type="button"
+      data-open-say-hi
+      class="mt-1 px-4 py-2 rounded-full text-xs font-medium cursor-pointer"
+      style="background-color: var(--accent); color: var(--accent-ink);"
+    >
+      Contact
+    </button>
+  </nav>
+</header>
+
+<script is:inline>
+  (function () {
+    function syncThemeIcons() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.querySelectorAll('.theme-icon-sun').forEach(function (el) {
+        el.classList.toggle('hidden', !isDark);
+      });
+      document.querySelectorAll('.theme-icon-moon').forEach(function (el) {
+        el.classList.toggle('hidden', isDark);
+      });
+    }
+
+    syncThemeIcons();
+
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nextDark);
+        try {
+          localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeIcons();
+      });
+    });
+
+    const menuBtn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-menu-drawer');
+    const openIcon = document.getElementById('hamburger-open-icon');
+    const closeIcon = document.getElementById('hamburger-close-icon');
+
+    function setDrawerOpen(open) {
+      if (!menuBtn || !drawer) return;
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drawer.classList.toggle('hidden', !open);
+      drawer.classList.toggle('flex', open);
+      if (openIcon) openIcon.classList.toggle('hidden', open);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+    }
+
+    window.closeMobileNavDrawer = function () {
+      setDrawerOpen(false);
+    };
+
+    if (menuBtn) {
+      menuBtn.addEventListener('click', function () {
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        setDrawerOpen(!expanded);
+      });
+    }
+  })();
+</script>
