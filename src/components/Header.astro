@@ -1,13 +1,12 @@
 ---
 import { siteConfig } from '../config/site';
+import BrandMark from './BrandMark.astro';
 ---
 
 <header class="sticky top-0 z-30 border-b backdrop-blur-md" style="border-color: var(--border); background-color: color-mix(in srgb, var(--bg) 90%, transparent);">
   <div class="max-w-5xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
     <a href="/" class="inline-flex items-center gap-2.5 group">
-      <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold tracking-tight transition-transform duration-200 group-hover:scale-105" style="background-color: var(--accent); color: var(--accent-ink);">
-        AC
-      </span>
+      <BrandMark class="w-8 h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" />
       <span class="font-serif-display text-lg font-medium tracking-tight" style="color: var(--ink);">
         {siteConfig.title}
       </span>
