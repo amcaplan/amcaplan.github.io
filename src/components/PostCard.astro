@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const year = post.data.date.getFullYear();
+---
+
+<a
+  href={`/writing/${post.id}/`}
+  class="sleek-card rounded-2xl overflow-hidden text-left group flex flex-col"
+>
+  <div class="aspect-[16/10] w-full overflow-hidden border-b relative" style="border-color: var(--border); background-color: var(--surface);">
+    {post.data.coverImage ? (
+      <img
+        src={post.data.coverImage}
+        alt={post.data.coverAlt || post.data.title}
+        class="thumb-zoom w-full h-full object-cover block"
+        loading="lazy"
+      />
+    ) : (
+      <div class="thumb-zoom w-full h-full flex flex-col justify-between p-5" style="background-color: var(--surface);">
+        <div class="flex items-center justify-between">
+          <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--accent);"></span>
+          <span class="font-mono-code text-xs" style="color: var(--subtle);">{year}</span>
+        </div>
+        <div class="font-serif-display text-lg leading-snug line-clamp-2" style="color: var(--ink); opacity: 0.72;">
+          {post.data.title}
+        </div>
+      </div>
+    )}
+  </div>
+
+  <div class="p-5 flex-1 flex flex-col justify-between">
+    <div>
+      <div class="text-xs font-mono-code mb-1.5" style="color: var(--subtle);">{year}</div>
+      <h4 class="font-serif-display text-lg font-medium group-hover:underline leading-snug" style="color: var(--ink);">
+        {post.data.title}
+      </h4>
+      {post.data.description && (
+        <p class="text-xs leading-relaxed mt-1.5" style="color: var(--muted);">
+          {post.data.description}
+        </p>
+      )}
+    </div>
+  </div>
+</a>

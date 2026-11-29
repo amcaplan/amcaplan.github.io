@@ -1,0 +1,140 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import TalkCard from '../components/TalkCard.astro';
+
+const allPosts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const featuredOrder = [
+  'babys-first-keynote',
+  'why-i-created-dev-empathy-book-club',
+  'make-it-easy-to-do-the-right-thing',
+  'the-3-keys-to-software-quality',
+];
+const featuredPosts = featuredOrder
+  .map((id) => allPosts.find((p) => p.id === id))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const allTalks = (await getCollection('talks')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+const featuredTalk =
+  allTalks.find((t) => t.data.featured) ??
+  allTalks.find((t) => t.id === 'the-stories-we-tell-our-children') ??
+  allTalks[0];
+const recentTalkIds = [
+  'the-audacious-array',
+  'the-trail-to-scale-without-fail-rails',
+  'the-humble-hash',
+];
+const recentTalks = recentTalkIds
+  .map((id) => allTalks.find((t) => t.id === id))
+  .filter((t): t is NonNullable<typeof t> => Boolean(t));
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b" style="border-color: var(--border);">
+    <!-- Full-bleed painted world backdrop -->
+    <img
+      src="/images/hero-gouache.jpg"
+      alt=""
+      aria-hidden="true"
+      class="hero-bg-img absolute inset-0 w-full h-full object-cover object-[66%_8%] md:object-[68%_35%] select-none pointer-events-none"
+    />
+    <!-- Directional feathered veil keeping text crisp while letting the right side shine -->
+    <div class="hero-wash absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pt-36 pb-12 sm:pt-44 sm:pb-14 md:py-20 lg:py-24">
+      <div class="max-w-[29.5rem] lg:max-w-[32rem] reveal is-visible">
+        <h1 class="font-serif-display text-[clamp(2rem,5vw,3rem)] leading-[1.12] font-normal tracking-tight text-balance" style="color: var(--ink);">
+          Hi, I’m Ariel.<br />
+          Making work with AI more
+          <span class="relative inline-block whitespace-nowrap italic" style="color: var(--accent);">
+            playful,
+            <svg viewBox="0 0 130 14" class="absolute left-0 -bottom-1 w-full h-3 overflow-visible" fill="none" aria-hidden="true">
+              <path d="M2 9 C 34 2, 92 3, 126 8" stroke="var(--amber)" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          human, and empowering.
+        </h1>
+
+        <div class="mt-6 flex items-start gap-3.5 max-w-[26.5rem]">
+          <img
+            src="/images/headshot.jpg"
+            alt="Ariel Caplan"
+            class="w-12 h-12 rounded-full object-cover object-top shrink-0 mt-0.5 border-2 shadow-xs"
+            style="border-color: var(--surface-card);"
+          />
+          <p class="text-sm sm:text-[15px] leading-[1.68]" style="color: color-mix(in srgb, var(--ink) 86%, var(--muted));">
+            Writing, building tools, and helping people put AI to work so they can do more, go further, and enjoy the ride.
+          </p>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+          <a
+            href="#writing"
+            class="sleek-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full font-medium shadow-xs"
+            style="background-color: var(--accent); color: var(--accent-ink);"
+          >
+            Read my writing
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M19 12l-7 7-7-7" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            data-open-say-hi
+            class="sleek-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full font-medium border backdrop-blur-xs cursor-pointer"
+            style="border-color: var(--border); background-color: color-mix(in srgb, var(--surface-card) 92%, transparent); color: var(--ink);"
+          >
+            Let’s talk →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing -->
+  <section id="writing" class="border-b" style="border-color: var(--border);">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+      <div class="reveal flex flex-wrap items-baseline justify-between gap-4 mb-7">
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-normal" style="color: var(--ink);">
+          Writing
+        </h2>
+        <a href="/writing/" class="text-xs sm:text-sm font-medium hover:underline" style="color: var(--accent);">
+          All {allPosts.length} essays →
+        </a>
+      </div>
+
+      <div class="reveal reveal-delay-1 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {featuredPosts.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Speaking -->
+  <section id="speaking">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+      <div class="reveal flex flex-wrap items-baseline justify-between gap-4 mb-7">
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-normal" style="color: var(--ink);">
+          Speaking
+        </h2>
+        <a href="/talks/" class="text-xs sm:text-sm font-medium hover:underline" style="color: var(--accent);">
+          All {allTalks.length} talks →
+        </a>
+      </div>
+
+      <div class="reveal reveal-delay-1 space-y-5">
+        {featuredTalk && <TalkCard talk={featuredTalk} featured />}
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {recentTalks.map((talk) => <TalkCard talk={talk} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

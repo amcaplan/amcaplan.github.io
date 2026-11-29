@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description="About Ariel Caplan — writing, speaking, and making work with AI more playful, human, and empowering.">
+  <section class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-6 pb-8 border-b" style="border-color: var(--border);">
+      <img
+        src="/images/headshot.jpg"
+        alt="Ariel Caplan"
+        class="w-20 h-20 rounded-2xl object-cover object-top shrink-0 border"
+        style="border-color: var(--border);"
+      />
+      <div>
+        <h1 class="font-serif-display text-3xl sm:text-4xl font-normal" style="color: var(--ink);">
+          About Ariel
+        </h1>
+        <p class="mt-2 text-base leading-relaxed" style="color: var(--muted);">
+          Making work with AI more playful, human, and empowering.
+        </p>
+      </div>
+    </div>
+
+    <div class="prose prose-warm max-w-none space-y-4">
+      <p>
+        I’ve spent over a decade building developer tools and software systems, speaking at conferences on how teams communicate and build better tools, and creating community projects like Dev Empathy Book Club.
+      </p>
+      <p>
+        Today, I guide organizations toward using AI to unleash their creativity, turn bold ideas into real tools, and accomplish what they never thought possible.
+      </p>
+    </div>
+
+    <div class="pt-4 flex flex-wrap items-center gap-3">
+      <a
+        href="/writing/"
+        class="sleek-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border"
+        style="border-color: var(--border); background-color: var(--surface-card); color: var(--ink);"
+      >
+        Read my writing →
+      </a>
+      <a
+        href="/talks/"
+        class="sleek-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border"
+        style="border-color: var(--border); background-color: var(--surface-card); color: var(--ink);"
+      >
+        Browse conference talks →
+      </a>
+      <button
+        type="button"
+        data-open-say-hi
+        class="sleek-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer"
+        style="background-color: var(--accent); color: var(--accent-ink);"
+      >
+        Send a note
+      </button>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,557 @@
+---
+import { siteConfig } from '../config/site';
+
+const web3formsEndpoint = siteConfig.web3forms.endpoint;
+const web3formsKey = siteConfig.web3forms.accessKey;
+const web3formsConfigured = Boolean(web3formsEndpoint && web3formsKey);
+
+const topicChips = [
+  {
+    label: 'AI & tools',
+    placeholder: 'What are you exploring or building with AI?',
+  },
+  {
+    label: 'Speaking',
+    placeholder: 'Tell me about your event, audience, or topic idea.',
+  },
+  {
+    label: 'Post or talk',
+    placeholder: 'Which essay or talk sparked a thought?',
+  },
+  {
+    label: 'Something else',
+    placeholder: 'What’s on your mind?',
+  },
+] as const;
+---
+
+<div
+  id="say-hi-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+  style="background-color: rgba(18, 15, 13, 0.62); backdrop-filter: blur(4px);"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="say-hi-title"
+>
+  <div
+    class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border shadow-2xl"
+    style="background-color: var(--surface-card); border-color: var(--border); color: var(--ink);"
+  >
+    <div class="flex items-center justify-between px-6 py-4 border-b" style="border-color: var(--border); background-color: var(--surface);">
+      <h3 id="say-hi-title" class="font-serif-display text-xl font-normal" style="color: var(--ink);">
+        Get in touch
+      </h3>
+      <button
+        id="say-hi-close"
+        type="button"
+        aria-label="Close dialog"
+        class="p-1.5 rounded-lg hover:opacity-75 cursor-pointer"
+        style="color: var(--muted);"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="p-6 space-y-5">
+      <form id="say-hi-form" class="space-y-4">
+        <!-- Web3Forms native honeypot -->
+        <input
+          id="say-hi-botcheck"
+          type="checkbox"
+          name="botcheck"
+          tabindex="-1"
+          autocomplete="off"
+          style="display: none;"
+          aria-hidden="true"
+        />
+
+        <!-- Hidden page-aware context -->
+        <input id="say-hi-page-title" type="hidden" name="page_title" value="" />
+        <input id="say-hi-page-url" type="hidden" name="page_url" value="" />
+        <input id="say-hi-topic" type="hidden" name="topic" value="" />
+
+        <div>
+          <span class="block text-xs font-medium mb-1.5" style="color: var(--muted);">
+            What’s this about? <span class="font-normal" style="color: var(--subtle);">(optional)</span>
+          </span>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Optional topic">
+            {topicChips.map((chip) => (
+              <button
+                type="button"
+                data-topic-chip={chip.label}
+                data-placeholder={chip.placeholder}
+                aria-pressed="false"
+                class="px-2.5 py-1 rounded-full text-xs border transition-colors cursor-pointer"
+                style="border-color: var(--border); background-color: var(--bg); color: var(--muted);"
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--muted);" for="say-hi-name">Name</label>
+          <input
+            id="say-hi-name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="Your name"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none transition-colors focus:border-[var(--accent)]"
+            style="background-color: var(--bg); color: var(--ink); border-color: var(--border);"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--muted);" for="say-hi-email">Email</label>
+          <input
+            id="say-hi-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none transition-colors focus:border-[var(--accent)]"
+            style="background-color: var(--bg); color: var(--ink); border-color: var(--border);"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium mb-1" style="color: var(--muted);" for="say-hi-message">Message</label>
+          <textarea
+            id="say-hi-message"
+            name="message"
+            rows="4"
+            required
+            placeholder="What are you working on or thinking about?"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none resize-none transition-colors focus:border-[var(--accent)]"
+            style="background-color: var(--bg); color: var(--ink); border-color: var(--border);"
+          ></textarea>
+        </div>
+
+        <div
+          id="say-hi-error"
+          role="alert"
+          class="hidden rounded-xl border px-3.5 py-3 text-xs space-y-1.5"
+          style="border-color: var(--accent); background-color: var(--accent-soft); color: var(--ink);"
+        >
+          <p id="say-hi-error-text" class="leading-relaxed" style="color: var(--ink);"></p>
+          <a
+            id="say-hi-error-mailto"
+            href={`mailto:${siteConfig.email}`}
+            class="inline-flex items-center gap-1 font-medium underline underline-offset-2"
+            style="color: var(--accent);"
+          >
+            Open your message in email →
+          </a>
+        </div>
+
+        <button
+          id="say-hi-submit"
+          type="submit"
+          class="w-full sleek-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
+          style="background-color: var(--accent); color: var(--accent-ink);"
+        >
+          <span
+            id="say-hi-spinner"
+            class="hidden w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin motion-reduce:animate-none"
+            aria-hidden="true"
+          ></span>
+          <span id="say-hi-submit-label">{web3formsConfigured ? 'Send message →' : 'Compose in email →'}</span>
+        </button>
+      </form>
+
+      <div id="say-hi-success" class="hidden py-4 text-center space-y-3">
+        <div class="w-11 h-11 rounded-full mx-auto flex items-center justify-center" style="background-color: var(--accent-soft); color: var(--accent);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h4 class="font-serif-display text-lg" style="color: var(--ink);">Thanks! Message sent.</h4>
+        <p class="text-xs leading-relaxed max-w-xs mx-auto" style="color: var(--muted);">
+          Your note is on its way to <span class="font-mono-code" style="color: var(--ink);">{siteConfig.email}</span>. I’ll get back to you soon.
+        </p>
+        <div class="pt-2">
+          <button
+            id="say-hi-done"
+            type="button"
+            class="px-4 py-2 rounded-full text-xs font-medium cursor-pointer border"
+            style="background-color: var(--surface); color: var(--ink); border-color: var(--border);"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="say-hi-direct-footer"
+        class="pt-4 border-t flex items-center justify-center gap-1.5 text-xs"
+        style="border-color: var(--border); color: var(--subtle);"
+      >
+        <span>
+          Or email{' '}
+          <a href={`mailto:${siteConfig.email}`} class="font-mono-code font-medium hover:underline" style="color: var(--ink);">
+            {siteConfig.email}
+          </a>
+        </span>
+        <span class="relative inline-flex items-center">
+          <span
+            id="say-hi-copy-tooltip"
+            aria-live="polite"
+            class="pointer-events-none opacity-0 transition-opacity duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap shadow-xs"
+            style="background-color: var(--ink); color: var(--bg);"
+          >
+            Copied!
+          </span>
+          <button
+            id="say-hi-copy-email"
+            type="button"
+            title={`Copy ${siteConfig.email}`}
+            aria-label={`Copy ${siteConfig.email}`}
+            class="w-7 h-7 rounded-lg border inline-flex items-center justify-center cursor-pointer transition-all duration-150 active:scale-90 hover:opacity-85"
+            style="border-color: var(--border); background-color: var(--surface); color: var(--muted);"
+          >
+            <svg
+              id="say-hi-copy-icon"
+              class="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg
+              id="say-hi-copied-icon"
+              class="w-3.5 h-3.5 hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 13l4 4L19 7"></path>
+            </svg>
+          </button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script
+  is:inline
+  define:vars={{
+    web3formsEndpoint,
+    web3formsKey,
+    web3formsConfigured,
+    siteTitle: siteConfig.title,
+    fallbackEmail: siteConfig.email,
+  }}
+>
+  (function () {
+    const modal = document.getElementById('say-hi-modal');
+    const closeBtn = document.getElementById('say-hi-close');
+    const doneBtn = document.getElementById('say-hi-done');
+    const form = document.getElementById('say-hi-form');
+    const successEl = document.getElementById('say-hi-success');
+    const directFooter = document.getElementById('say-hi-direct-footer');
+    const copyBtn = document.getElementById('say-hi-copy-email');
+    const copyIcon = document.getElementById('say-hi-copy-icon');
+    const copiedIcon = document.getElementById('say-hi-copied-icon');
+    const copyTooltip = document.getElementById('say-hi-copy-tooltip');
+    const submitBtn = document.getElementById('say-hi-submit');
+    const spinner = document.getElementById('say-hi-spinner');
+    const submitLabel = document.getElementById('say-hi-submit-label');
+    const errorEl = document.getElementById('say-hi-error');
+    const errorTextEl = document.getElementById('say-hi-error-text');
+    const errorMailtoEl = document.getElementById('say-hi-error-mailto');
+    const nameInput = document.getElementById('say-hi-name');
+    const emailInput = document.getElementById('say-hi-email');
+    const msgInput = document.getElementById('say-hi-message');
+    const botcheckInput = document.getElementById('say-hi-botcheck');
+    const pageTitleInput = document.getElementById('say-hi-page-title');
+    const pageUrlInput = document.getElementById('say-hi-page-url');
+    const topicInput = document.getElementById('say-hi-topic');
+    const topicBtns = document.querySelectorAll('[data-topic-chip]');
+
+    const defaultPlaceholder = 'What are you working on or thinking about?';
+    let openedAt = 0;
+    let lastTrigger = null;
+    let selectedTopic = '';
+    let copyTimer = null;
+
+    function syncPageContext() {
+      if (pageTitleInput) pageTitleInput.value = document.title;
+      if (pageUrlInput) pageUrlInput.value = window.location.href;
+    }
+
+    function setActiveTopic(topicLabel) {
+      selectedTopic = topicLabel || '';
+      if (topicInput) topicInput.value = selectedTopic;
+      let nextPlaceholder = defaultPlaceholder;
+
+      topicBtns.forEach(function (btn) {
+        const label = btn.getAttribute('data-topic-chip') || '';
+        const active = selectedTopic !== '' && label === selectedTopic;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) {
+          btn.style.borderColor = 'var(--accent)';
+          btn.style.backgroundColor = 'var(--accent-soft)';
+          btn.style.color = 'var(--accent)';
+          nextPlaceholder = btn.getAttribute('data-placeholder') || defaultPlaceholder;
+        } else {
+          btn.style.borderColor = 'var(--border)';
+          btn.style.backgroundColor = 'var(--bg)';
+          btn.style.color = 'var(--muted)';
+        }
+      });
+
+      if (msgInput) {
+        msgInput.setAttribute('placeholder', nextPlaceholder);
+      }
+    }
+
+    function setSubmitting(submitting) {
+      if (submitBtn) submitBtn.disabled = submitting;
+      if (spinner) spinner.classList.toggle('hidden', !submitting);
+      if (submitLabel) {
+        submitLabel.textContent = submitting
+          ? 'Sending…'
+          : web3formsConfigured
+            ? 'Send message →'
+            : 'Compose in email →';
+      }
+    }
+
+    function hideError() {
+      if (errorEl) errorEl.classList.add('hidden');
+    }
+
+    function resetCopyState() {
+      if (copyTimer) {
+        clearTimeout(copyTimer);
+        copyTimer = null;
+      }
+      if (copyBtn) {
+        copyBtn.style.backgroundColor = 'var(--surface)';
+        copyBtn.style.borderColor = 'var(--border)';
+        copyBtn.style.color = 'var(--muted)';
+      }
+      if (copyIcon) copyIcon.classList.remove('hidden');
+      if (copiedIcon) copiedIcon.classList.add('hidden');
+      if (copyTooltip) {
+        copyTooltip.classList.remove('opacity-100');
+        copyTooltip.classList.add('opacity-0');
+      }
+    }
+
+    function buildMailtoHref(name, email, message, topic) {
+      const subject = (topic ? '[' + topic + '] ' : '') + 'Hello from ' + (name || 'amcaplan.ninja');
+      const metaLines = [
+        name ? 'From: ' + name : '',
+        email ? 'Email: ' + email : '',
+        'Page: ' + window.location.href,
+      ].filter(Boolean);
+      const body = metaLines.join('\n') + (message ? '\n\n' + message : '');
+      return (
+        'mailto:' +
+        fallbackEmail +
+        '?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(body)
+      );
+    }
+
+    function openModal(triggerEl) {
+      if (!modal) return;
+      if (typeof window.closeMobileNavDrawer === 'function') {
+        window.closeMobileNavDrawer();
+      }
+      openedAt = Date.now();
+      lastTrigger = triggerEl instanceof HTMLElement ? triggerEl : document.activeElement;
+      syncPageContext();
+      hideError();
+      resetCopyState();
+      setSubmitting(false);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (form) form.classList.remove('hidden');
+      if (directFooter) directFooter.classList.remove('hidden');
+      if (successEl) successEl.classList.add('hidden');
+
+      setTimeout(function () {
+        if (nameInput) nameInput.focus();
+      }, 30);
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    }
+
+    window.openSayHiModal = openModal;
+
+    document.querySelectorAll('[data-open-say-hi]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        openModal(el);
+      });
+    });
+
+    topicBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const label = btn.getAttribute('data-topic-chip') || '';
+        setActiveTopic(selectedTopic === label ? '' : label);
+      });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async function () {
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(fallbackEmail);
+            copied = true;
+          } catch (_) {}
+        }
+        if (!copied) {
+          const tmp = document.createElement('textarea');
+          tmp.value = fallbackEmail;
+          tmp.setAttribute('readonly', '');
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch (_) {}
+          document.body.removeChild(tmp);
+        }
+        if (!copied) return;
+        if (copyTimer) clearTimeout(copyTimer);
+        copyBtn.style.backgroundColor = 'var(--accent)';
+        copyBtn.style.borderColor = 'var(--accent)';
+        copyBtn.style.color = 'var(--accent-ink)';
+        if (copyIcon) copyIcon.classList.add('hidden');
+        if (copiedIcon) copiedIcon.classList.remove('hidden');
+        if (copyTooltip) {
+          copyTooltip.classList.remove('opacity-0');
+          copyTooltip.classList.add('opacity-100');
+        }
+        copyTimer = setTimeout(resetCopyState, 1800);
+      });
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (doneBtn) doneBtn.addEventListener('click', closeModal);
+
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    if (form) {
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideError();
+
+        if ((botcheckInput && botcheckInput.checked) || Date.now() - openedAt < 800) {
+          closeModal();
+          return;
+        }
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const email = emailInput ? emailInput.value.trim() : '';
+        const message = msgInput ? msgInput.value.trim() : '';
+        syncPageContext();
+
+        if (!web3formsConfigured) {
+          window.location.href = buildMailtoHref(name, email, message, selectedTopic);
+          closeModal();
+          return;
+        }
+
+        setSubmitting(true);
+        const payload = {
+          access_key: web3formsKey,
+          from_name: siteTitle,
+          subject: (selectedTopic ? '[' + selectedTopic + '] ' : '') + 'Note from ' + (name || 'amcaplan.ninja'),
+          name: name,
+          email: email,
+          message: message,
+          page_title: document.title,
+          page_url: window.location.href,
+        };
+        if (selectedTopic) {
+          payload.topic = selectedTopic;
+        }
+
+        try {
+          const res = await fetch(web3formsEndpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+          let data = null;
+          try {
+            data = await res.json();
+          } catch (_) {}
+
+          if (res.ok && data && data.success) {
+            form.reset();
+            setActiveTopic('');
+            form.classList.add('hidden');
+            if (directFooter) directFooter.classList.add('hidden');
+            if (successEl) successEl.classList.remove('hidden');
+            return;
+          }
+
+          if (errorTextEl) {
+            errorTextEl.textContent =
+              data && data.message
+                ? 'Could not send right now (' + data.message + '). You can still send your message via email:'
+                : 'Could not reach the mail service right now. You can send your message directly via email:';
+          }
+          if (errorMailtoEl) {
+            errorMailtoEl.setAttribute('href', buildMailtoHref(name, email, message, selectedTopic));
+          }
+          if (errorEl) errorEl.classList.remove('hidden');
+        } catch (_) {
+          if (errorTextEl) {
+            errorTextEl.textContent =
+              'Could not reach the mail service right now. You can send your message directly via email:';
+          }
+          if (errorMailtoEl) {
+            errorMailtoEl.setAttribute('href', buildMailtoHref(name, email, message, selectedTopic));
+          }
+          if (errorEl) errorEl.classList.remove('hidden');
+        } finally {
+          setSubmitting(false);
+        }
+      });
+    }
+  })();
+</script>
