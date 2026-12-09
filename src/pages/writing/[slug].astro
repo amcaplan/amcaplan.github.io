@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../config/site';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts')).sort(
@@ -23,12 +24,36 @@ const formattedDate = post.data.date.toLocaleDateString('en-US', {
   day: 'numeric',
   year: 'numeric',
 });
+const postUrl = new URL(`/writing/${post.id}/`, siteConfig.url).href;
+const ogImage = post.data.coverImage || '/images/hero-gouache.jpg';
+const postDescription = post.data.description || `${post.data.title} — ${siteConfig.title}`;
+const blogPostingJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: postDescription,
+  datePublished: post.data.date.toISOString(),
+  image: new URL(ogImage, siteConfig.url).href,
+  url: postUrl,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': postUrl,
+  },
+  author: {
+    '@type': 'Person',
+    name: siteConfig.author,
+    url: siteConfig.url,
+  },
+};
 ---
 
 <BaseLayout
   title={post.data.title}
-  description={post.data.description || `${post.data.title} — Ariel Caplan`}
-  ogImage={post.data.coverImage || '/images/hero-gouache.jpg'}
+  description={postDescription}
+  ogImage={ogImage}
+  ogType="article"
+  publishedTime={post.data.date.toISOString()}
+  jsonLd={blogPostingJsonLd}
 >
   <article class="max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
     <div class="pb-5 mb-7 border-b flex items-center justify-between gap-4 text-xs sm:text-sm" style="border-color: var(--border);">

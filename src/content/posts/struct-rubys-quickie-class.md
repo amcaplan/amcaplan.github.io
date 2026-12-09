@@ -77,50 +77,14 @@ Struct.new is a really cool method that takes symbols as arguments and returns -
 
 An examination of Struct's instance methods reveals its similarity to Array and Hash.  Here are my favorites:
 
-<table >
-  
-    
-<td >Method
-</td>
-<td >Description and Correlatives
-</td>
-  
-  <tbody >
-    <tr >
-<td >
-  `#members`
-</td>
-<td >like `Hash#keys`, returns an array containing the instance variable names
-</td></tr>
-    <tr >
-<td >`#values`
-</td>
-<td >like `Hash#values`, returns an array containing the instance variable values
-</td></tr>
-    <tr >
-<td >`#length`, `#size`
-</td>
-<td >like `Hash#size` or `Array#size`, the number of instance variables
-</td></tr>
-    <tr >
-<td >`#each`
-</td>
-<td >similar to `Hash#each`, goes through each instance variable's value
-</td></tr>
-    <tr >
-<td >`#[member]`  
-(e.g. `team["player1"]` or `team[:player1]`)
-</td>
-<td >similar to `Hash#[]`, access by instance variable name
-</td></tr>
-    <tr >
-<td >`#[index]`  
-(e.g. `team[0])`
-</td>
-<td >similar to `Array#[]`, access by variable index in `#members`
-</td></tr>
-  </tbody>
-</table>
+| Method | Description and Correlatives |
+| --- | --- |
+| `#members` | like `Hash#keys`, returns an array containing the instance variable names |
+| `#values` | like `Hash#values`, returns an array containing the instance variable values |
+| `#length`, `#size` | like `Hash#size` or `Array#size`, the number of instance variables |
+| `#each` | similar to `Hash#each`, goes through each instance variable's value |
+| `#[member]` (e.g. `team["player1"]` or `team[:player1]`) | similar to `Hash#[]`, access by instance variable name |
+| `#[index]` (e.g. `team[0]`) | similar to `Array#[]`, access by variable index in `#members` |
 
 NOTE: You can also write `team[0] = Player.new("Magic Johnson", 15)`
 

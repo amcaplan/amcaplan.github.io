@@ -4,9 +4,11 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   talk: CollectionEntry<'talks'>;
   featured?: boolean;
+  headingTag?: 'h2' | 'h3';
 }
 
-const { talk, featured = false } = Astro.props;
+const { talk, featured = false, headingTag = 'h3' } = Astro.props;
+const Heading = headingTag;
 const hasSlides = Boolean(talk.data.speakerdeckId || talk.data.speakerdeckUrl);
 const hasVideo = Boolean(talk.data.youtubeId);
 ---
@@ -33,21 +35,6 @@ const hasVideo = Boolean(talk.data.youtubeId);
       class="thumb-zoom w-full h-full object-cover object-center block"
       loading={featured ? 'eager' : 'lazy'}
     />
-
-    {!featured && (hasSlides || hasVideo) && (
-      <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-        {hasSlides && (
-          <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full backdrop-blur-xs" style="background-color: rgba(20, 16, 13, 0.76); color: #FAF8F4;">
-            Slides
-          </span>
-        )}
-        {hasVideo && (
-          <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full" style="background-color: var(--accent); color: var(--accent-ink);">
-            Video
-          </span>
-        )}
-      </div>
-    )}
   </div>
 
   <div class:list={['flex flex-col justify-between gap-4', featured ? 'md:col-span-5 p-6 sm:p-7' : 'p-5 flex-1']}>
@@ -57,7 +44,7 @@ const hasVideo = Boolean(talk.data.youtubeId);
           {talk.data.event}
         </span>
 
-        {featured && (hasSlides || hasVideo) && (
+        {(hasSlides || hasVideo) && (
           <div class="flex items-center gap-1.5">
             {hasSlides && (
               <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border" style="border-color: var(--border); background-color: var(--surface); color: var(--muted);">
@@ -73,7 +60,7 @@ const hasVideo = Boolean(talk.data.youtubeId);
         )}
       </div>
 
-      <h4
+      <Heading
         class:list={[
           'font-serif-display group-hover:underline leading-snug',
           featured ? 'text-2xl sm:text-[1.7rem] font-normal' : 'text-lg font-medium',
@@ -81,7 +68,7 @@ const hasVideo = Boolean(talk.data.youtubeId);
         style="color: var(--ink);"
       >
         {talk.data.title}
-      </h4>
+      </Heading>
 
       {talk.data.description && (
         <p class:list={['leading-relaxed mt-2', featured ? 'text-xs sm:text-sm' : 'text-xs']} style="color: var(--muted);">

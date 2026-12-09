@@ -16,7 +16,7 @@ This works great for most use cases.  However, sometimes it just isn't enough.  
 
 <!-- More -->
 
-### The Case
+## The Case
 
 In my situation, we were working with [the `best_in_place` gem](https://github.com/bernat/best_in_place), a jQuery library which allows in-place editing of a model's attributes.  We were providing users with an Edit button which would turn the text into a textarea, and a Save button to save changes.
 
@@ -30,7 +30,7 @@ But wait - we *were* calling `$(editableElement).best_in_place()` again, and spi
 
 TL;DR (on the last few paragraphs) - everything was being done right, and Capybara was still failing.
 
-### The Explanation
+## The Explanation
 
 It turns out that Capybara is really good at waiting for an element to appear, but doesn't wait for elements to change.  So while `$(editableElement).best_in_place()` was still running, Capybara already clicked the element and moved on.  Not surprisingly, the element hadn't had the click handler bound to it yet, so the textarea never appeared.
 
@@ -45,7 +45,7 @@ The call to `#synchronize` tells Capybara to run the block but catch certain err
 
 When I added the block, the test passed.  Presto!
 
-### A Word of Caution
+## A Word of Caution
 
 Before you go out and start using `#synchronize` all over your code, however, a warning is in order.  Capybara is really good at waiting for elements to appear, and waiting for AJAX has better solutions than `#synchronize`.  (See [the official Capybara documentation] for built-in functionality, and [this helpful Thoughtbot post] for how to avoid race conditions.)  So `#synchronize` is really for situations like this, where you have an element on the page which Capybara can find, but it takes a moment for it to gain the functionality you need - and, since Capybara browses way faster than you can, it interacts with that element just a bit too early.
 

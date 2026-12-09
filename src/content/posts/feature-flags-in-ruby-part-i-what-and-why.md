@@ -9,15 +9,15 @@ legacyPath: "/blog/2015/01/18/feature-flags-in-ruby-part-i-what-and-why/"
 ---
 
 *Note: Part I will be more theoretical.  If you already know about feature
-flags and want to learn about the [rollout] [rollout] and [degrade] [degrade]
-gems, check out [Part II] [feature flags part 2] and
-[Part III] [feature flags part 3].*
+flags and want to learn about the [rollout][rollout] and [degrade][degrade]
+gems, check out [Part II][feature flags part 2] and
+[Part III][feature flags part 3].*
 
 ## What are Feature Flags?
 Glad you asked!
 
 Feature flags, also known as "feature flippers," "feature toggles,"
-[and more] [wiki feature flags], are a way to simply turn bits of code on and
+[and more][wiki feature flags], are a way to simply turn bits of code on and
 off in a live, running application.
 
 While we won't get into too many of the details in this post, here's a simple
@@ -126,13 +126,13 @@ Luckily, there is a way out.  You can establish a strategy for what to do when
 the external service is inaccessible.  Normally, that strategy is kept inactive
 using a feature flag.  If the service experiences downtime, toggle the flag and
 you can activate your strategy for circumventing the service.  Even better, you
-don't have to do it yourself; a [later post] [feature flags part 3] will show
+don't have to do it yourself; a [later post][feature flags part 3] will show
 you how to activate this strategy programmatically.
 
 Less downtime means happier customers means fun and profit!
 
 ### Debugging Tools
-At [Vitals] [Vitals], we have a number of tools we use to log extra information
+At [Vitals][Vitals], we have a number of tools we use to log extra information
 about the state of our application and the data it processes, for debugging
 purposes.  However, these tools come at a price: they add a small amount of
 extra latency to each request.  We only want to activate these debugging tools
@@ -151,14 +151,14 @@ finely-tuned control over these sensitive parts of your application.
 
 ## Wrapping Up
 At this point, we have a better understanding of what feature flags are, and why
-we might want them in our application.  In [Part II] [feature flags part 2], we
+we might want them in our application.  In [Part II][feature flags part 2], we
 will give practical examples of how to set up feature flags, and where to place
 them in our code.
 
 ***
 
-*Recently I gave a [talk] [nyc.rb talk] at [NYC.rb] [nyc.rb] about
-[James Golick] [james golick]'s `rollout` and `degrade` gems.  These posts are a
+*Recently I gave a [talk][nyc.rb talk] at [NYC.rb][nyc.rb] about
+[James Golick][james golick]'s `rollout` and `degrade` gems.  These posts are a
 rehash and expansion of the material delivered there.*
 
 *To learn more about James's life and the circumstances surrounding his untimely
@@ -168,10 +168,10 @@ passing, see the links below the [SpeakerDeck][SpeakerDeck].*
 [degrade]: https://github.com/jamesgolick/degrade
 [wiki feature flags]: http://en.wikipedia.org/wiki/Feature_toggle
 
-[feature flags part 2]: /blog/2015/01/18/feature-flags-in-ruby-part-ii-how-and-where/
-[feature flags part 3]: /blog/2015/01/19/feature-flags-in-ruby-part-iii-who-automate-feature-flipping/
+[feature flags part 2]: /writing/feature-flags-in-ruby-part-ii-how-and-where/
+[feature flags part 3]: /writing/feature-flags-in-ruby-part-iii-who-automate-feature-flipping/
 
-[nyc.rb talk]: /talks/2015/01/14/flag-your-features-with-rollout-and-degrade
+[nyc.rb talk]: /talks/flag-your-features-with-rollout-and-degrade/
 [nyc.rb]: http://www.meetup.com/NYC-rb/
 [james golick]: http://jamesgolick.com
 [SpeakerDeck]: https://speakerdeck.com/amcaplan/flag-your-features-with-rollout-and-degrade

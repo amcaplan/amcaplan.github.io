@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import TalkCard from '../components/TalkCard.astro';
+import { personJsonLd } from '../config/site';
 
 const allPosts = (await getCollection('posts')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -35,7 +36,7 @@ const recentTalks = recentTalkIds
   .filter((t): t is NonNullable<typeof t> => Boolean(t));
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={personJsonLd}>
   <!-- Hero -->
   <section class="relative overflow-hidden border-b" style="border-color: var(--border);">
     <!-- Full-bleed painted world backdrop -->
@@ -111,7 +112,7 @@ const recentTalks = recentTalkIds
       </div>
 
       <div class="reveal reveal-delay-1 grid grid-cols-1 md:grid-cols-2 gap-6">
-        {featuredPosts.map((post) => <PostCard post={post} />)}
+        {featuredPosts.map((post) => <PostCard post={post} headingTag="h3" />)}
       </div>
     </div>
   </section>
@@ -129,10 +130,10 @@ const recentTalks = recentTalkIds
       </div>
 
       <div class="reveal reveal-delay-1 space-y-5">
-        {featuredTalk && <TalkCard talk={featuredTalk} featured />}
+        {featuredTalk && <TalkCard talk={featuredTalk} featured headingTag="h3" />}
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {recentTalks.map((talk) => <TalkCard talk={talk} />)}
+          {recentTalks.map((talk) => <TalkCard talk={talk} headingTag="h3" />)}
         </div>
       </div>
     </div>

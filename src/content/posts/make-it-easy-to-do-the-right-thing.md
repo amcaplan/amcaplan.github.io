@@ -21,7 +21,7 @@ our software.
 
 Let's understand how and why.
 
-### The Chemistry of Change
+## The Chemistry of Change
 
 Let's begin with a metaphor from the world of chemistry.  Any chemical reaction
 is bound by activation energy, the minimum amount of energy which must be
@@ -61,7 +61,7 @@ By lowering the barrier, and maximizing the value—or lowering the cost—of a 
 practice, you'll help yourself and others adopt the right practice and stick
 with it.  Let's give some examples of how this works on a number of levels.
 
-### Bash Shortcuts for Better Git Usage
+## Bash Shortcuts for Better Git Usage
 
 Whatever shell you use, you get a configuration file with the opportunity to
 define aliases and functions.  Rather than giving general principles, I'll point
@@ -112,7 +112,7 @@ Bash shortcuts lower the activation energy by reducing the friction involved in
 remembering and adding particular flags and options.  They also make the better
 practice stabler by lowering the long-term cost of sticking with it.
 
-### Bash Shortcuts for Healthier Development Practices
+## Bash Shortcuts for Healthier Development Practices
 
 One line I'll frequently write into my terminal won't make any sense to you:
 
@@ -210,7 +210,7 @@ much for the time saved, but more because if testing requires a lot of typing,
 it may not happen nearly as frequently as it should.  Some use `guard` to solve
 this problem by running tests automatically without typing at all.
 
-### Making Things Faster
+## Making Things Faster
 
 If you ask people why they don't run their tests more frequently, 9 times out of
 10 they'll say it's because it takes too long.  They want to run their tests
@@ -244,7 +244,7 @@ down build time from 10 minutes to 3.
 less of a hassle.  And lowering that activation barrier means we're more likely
 to keep our gems current.
 
-### Opening Up the Option
+## Opening Up the Option
 
 As I stated in the intro, there are many types of problem you can solve by
 thinking about activation barriers.  Here's an example of solving a people
@@ -270,7 +270,7 @@ employee-manager meetings, too.)  To lower the barrier even more, you can take
 steps to make sure people feel safe giving honest feedback, such as using a tool
 that anonymizes the identity of the person giving feedback.
 
-### Temporary Constraints
+## Temporary Constraints
 
 I'm not going to talk about this too much, since I already developed this idea
 at length in [another post](/blog/2016/01/04/choose-your-constraints/).  You can
@@ -296,7 +296,7 @@ possible disturbance to your workflow, and reevaluate as you go.  Eventually you
 should find that your standard workflow has come to encompass this practice, at
 little to no extra cost.
 
-### If You Make the Change Easy, They Will Come
+## If You Make the Change Easy, They Will Come
 
 Any self-aware programmer or team tries to be conscious of its shortcomings and
 work on improving them.  Often we make a mistake in trying just to push
