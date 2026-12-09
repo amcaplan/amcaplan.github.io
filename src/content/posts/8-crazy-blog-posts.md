@@ -20,7 +20,7 @@ every effort to come up with one blog post every day of Chanukah.
 
 This probably makes you wonder a few things.
 
-### What?
+## What?
 
 It's really simple.  I want to make my blog better, and I think it'll be better
 if I'm more inclined to post things when I have ideas which are useful to
@@ -36,7 +36,7 @@ To change my habits, I'm going to try to publish 8 posts in 8 days.  That's a
 big deal for me; it'll add 50% to my current total of posts.  But desperate
 times call for desperate measures.
 
-### When?
+## When?
 
 The 25th of Kislev through the 3rd of Tevet, which this year happens to coincide
 with December 25th through January 1st.  Those dates aren't related in any
@@ -46,13 +46,13 @@ American Thanksgiving.
 As I'll clarify below, Chanukah wasn't chosen for any religious reason; it's
 just a convenient (for me) cluster of 8 days to focus a rather ambitious goal!
 
-### How?
+## How?
 
 Honestly, I'm not quite sure.  I'm cheating by counting this as one post, and I
 have one high-quality post already written up.  I also have an idea for a third.
 Beyond that, I'll have to get creative!
 
-### Why?
+## Why?
 
 Now's when I'm supposed to offer some platitude about "This is my Chanukah gift
 to you," or "You can think of it as a Christmas present," or whatever.  But I
@@ -74,7 +74,7 @@ schedule but basically functions as 8 regular days.
 
 It should be fun.  There's some good stuff down the pipeline!
 
-### Who are you exactly?
+## Who are you exactly?
 
 If you're first visiting the blog, I do have an [About Page][About Page].  I
 have lots of [thoughts about stuff][Posts Page], and occasionally

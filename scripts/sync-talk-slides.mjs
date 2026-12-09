@@ -7,6 +7,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TALKS_DIR = path.join(ROOT, 'src', 'content', 'talks');
 const SLIDES_OUT_DIR = path.join(ROOT, 'public', 'images', 'talks');
 
+// Slides manually cropped to remove baked-in letterboxing/white margins from
+// SpeakerDeck exports. Preserve these files on bulk sync unless removed first.
+const MANUALLY_CROPPED_SLIDES = new Set(['the-stories-we-tell-our-children']);
+
 function parseFrontmatterField(raw, key) {
   const m = raw.match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
   if (!m) return null;
@@ -71,6 +75,11 @@ async function syncTalkSlide(slug) {
   const outPath = path.join(ROOT, 'public', slidePathRel.replace(/^\/+/, ''));
 
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
+
+  if (MANUALLY_CROPPED_SLIDES.has(slug) && fs.existsSync(outPath)) {
+    console.log(`Skipped ${slug} (manually cropped thumbnail preserved; remove ${slidePathRel} to re-fetch)`);
+    return;
+  }
 
   if (speakerdeckId) {
     const idx = Math.max(0, slideNumber - 1);

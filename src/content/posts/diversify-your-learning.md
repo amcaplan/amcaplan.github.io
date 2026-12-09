@@ -27,7 +27,7 @@ use every day.
 My approach falls somewhere in the middle, and I'd like to share it with you.
 It starts with a bit of wisdom imparted over 1,600 years ago.
 
-### The Jewish System of Learning: A Multi-Tiered Approach
+## The Jewish System of Learning: A Multi-Tiered Approach
 
 [The _Talmud_](https://en.wikipedia.org/wiki/Talmud) records a profound
 suggestion which bears a surprising degree of relevance to programming:
@@ -56,7 +56,7 @@ would overload the mind.  But understanding the rationale for the laws helps in
 terms of understanding and handling edge cases, as well as situations that prior
 legal decisions have yet to address.
 
-### A Bit of Interpretation
+## A Bit of Interpretation
 
 In contrast to many other religions, Judaism is extremely concerned with
 practice.  Jews (at least Orthodox Jews, whose practice most closely mirrors the
@@ -80,7 +80,7 @@ sum total of relevant knowledge, then learn more about it.  In doing so, we miss
 the opportunity to make ourselves more effective professionals, and to broaden
 ourselves as people.
 
-### Missing the Forest for the Trees
+## Missing the Forest for the Trees
 
 As programmers, we're called upon to solve human problems through technology.
 Often we focus so much on the technology that we forget our goal is to solve
@@ -93,7 +93,7 @@ to design your products in a way that matches human intuition.  Don't simply
 hack on an app; build a whole product that actively meets the needs of your
 users and creates value for them.
 
-### Missing the Trees for the Forest
+## Missing the Trees for the Forest
 
 If you program in a high-level language (as I do), it's easy to forget about all
 the magic which has to happen on a lower level just to get started.  There's a
@@ -108,7 +108,7 @@ As Rabbi Safra instructs us: Study _Talmud_.  Don't take the tools you see at
 face value; tear them apart, learn how they work, and figure out what you can do
 to make them better.
 
-### Learning in Parallel
+## Learning in Parallel
 
 As a personal example, I'm currently working through 3 different books at the
 same time:
@@ -134,7 +134,7 @@ broadening of perspective.  I've become less afraid of low-level programming or
 hardware concepts, and my ability to think about business value and UX has
 improved, all while building skills relevant to my primary daily work activities.
 
-### What About Specialization?
+## What About Specialization?
 
 Learning isn't just about broadening our horizons.  It's also a tool in service
 of career progression.  Why not just specialize at one level, and get really

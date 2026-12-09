@@ -33,7 +33,7 @@ Good Code is a problem we think we know how to solve, so we try to solve it and
 forget about the larger questions that determine the success or failure of our
 endeavors.
 
-### What is Software Quality?
+## What is Software Quality?
 
 Traditionally, we see the role of engineers as outputting high-quality software
 that meets a particular need.  We then define "high-quality" in purely technical
@@ -67,7 +67,7 @@ So think of it this way: The more you involve yourself in understanding, and
 maybe even influencing, the business elements of your project, the more
 effective you'll be at creating the software your business/clients really need.
 
-### A New Framework
+## A New Framework
 
 We do many things as engineers and as organizations to improve the quality of
 our software.  I believe all these practices really target one or more of 3
@@ -97,7 +97,7 @@ reflects the current state of our understanding.
 With these 3 major objectives in mind, let's get into the weeds a bit and think
 about how they impact our day-to-day work.
 
-### Making it Concrete
+## Making it Concrete
 
 Every team, project, and situation will have its own way of defining how various
 practices support (or don't) the 3 objectives.  I'll just give a few examples of
@@ -177,7 +177,7 @@ As an exercise, I've made a blank version of the map available in
 [PowerPoint](/assets/railsconf-2017/exercise.pptx) form for you to fill out with
 your own teams.  I'd love to see how your maps stack up against mine!
 
-### Bridging the Gap
+## Bridging the Gap
 
 Bob Martin, citing Kent Beck, [wrote](https://8thlight.com/blog/uncle-bob/2014/03/28/The-Corruption-of-Agile.html)
 that the Agile Manifesto was intended "to heal the divide between development

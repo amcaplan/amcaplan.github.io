@@ -19,11 +19,11 @@ time was... different, somehow.
 I'd like to share my experiences with you, in the hope that you'll learn
 something of value along the way.
 
-### Genesis of the Talk
+## Genesis of the Talk
 
 The process that led to my talk, _The Stories We Tell Our Children_, began circa
 2.5 years ago, when my wife bought our first Israeli children's book,
-[_A Tale of Five Balloons_](http://www.ithl.org.il/page_13258) by Miriam Roth. I
+[_A Tale of Five Balloons_](https://www.ithl.org.il/book/tale-of-five-balloons/) by Miriam Roth. I
 started to read it to my daughter nearly every night, and she loved it, but I
 honestly was bothered by the book. It was sad through and through, and I
 couldn't figure out why it was clearly a popular book. It took me months to
@@ -52,7 +52,7 @@ retrospect, this was a blessing; the talk was still somewhat raw and unrefined.
 I'm happy I got a few extra months to let things settle more in my head and on
 my slides.
 
-### Getting Accepted
+## Getting Accepted
 
 Since I had been waitlisted rather than rejected, I already knew my proposal was
 pretty good. So I edited the proposal a bit more, and submitted it to RailsConf.
@@ -91,7 +91,7 @@ So I wanted to make sure I'd have resources available for content review. Once I
 received confirmation from the RubyCentral team that this would be made available
 to me, I accepted the slot and started improving the talk.
 
-### Cranking Up the Quality
+## Cranking Up the Quality
 
 I've given [several talks before](/talks), but this was a keynote. That means a
 bigger audience and higher expectations. So I set a higher bar for this talk and
@@ -145,7 +145,7 @@ too late to make changes.  It's an outlet of my mind and my emotions, and it
 needs to reflect who I am and what I think and feel when I give the talk. That
 dynamism lets me bring my entire self to the presentation.
 
-### Giving the Talk
+## Giving the Talk
 
 It was time. I headed over to the convention center, and reached the main
 ballroom 15 minutes early. I hooked up the microphone and laptop, and then spent
@@ -173,7 +173,7 @@ slides, and I remember a few key moments in time, but most of it is a big blur.
 I was in another world, yet very much connected with the audience at the same
 time.
 
-### Recovery
+## Recovery
 
 In the past, I tend to take audience questions on the side after the talk, and
 then take a break for a while, and later in the day start going to talks again.
@@ -183,7 +183,7 @@ room, took a shower, put on more comfortable clothes, and went back to the
 conference with a clearer head. Still, it took a few hours to feel completely
 back to normal.
 
-### Reactions
+## Reactions
 
 I was overwhelmed and often surprised by people's reactions to my talk. I
 imagined I'd get some interesting responses, but even so, a few things caught me
@@ -220,7 +220,7 @@ which should be a fascinating experience. Mainly, though, people wanted to share
 all kinds of reflections, mostly centered around being more aware of the
 messages in children's books and in the stories we tell.
 
-### My Takeaways
+## My Takeaways
 
 I'm still unpacking the experience, but I've drawn a few lessons from my little
 adventure.

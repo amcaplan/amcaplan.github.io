@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { personJsonLd } from '../config/site';
 ---
 
-<BaseLayout title="About" description="About Ariel Caplan — writing, speaking, and making work with AI more playful, human, and empowering.">
+<BaseLayout title="About" description="About Ariel Caplan — writing, speaking, and making work with AI more playful, human, and empowering." jsonLd={personJsonLd}>
   <section class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-8">
     <div class="flex flex-col sm:flex-row sm:items-center gap-6 pb-8 border-b" style="border-color: var(--border);">
       <img
