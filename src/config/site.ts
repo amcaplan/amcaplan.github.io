@@ -16,6 +16,9 @@ export const siteConfig = {
     endpoint: 'https://api.web3forms.com/submit',
     accessKey: '58eddcff-ccba-43a3-9080-b699f418ec5e',
   },
+  analytics: {
+    goatcounterEndpoint: 'https://amcaplan.goatcounter.com/count',
+  },
 } as const;
 
 export const personJsonLd: Record<string, unknown> = {
