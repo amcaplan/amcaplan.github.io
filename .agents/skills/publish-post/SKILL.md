@@ -53,7 +53,7 @@ GitHub-flavored Markdown is on by default (`markdown.gfm` in Astro, and `astro.c
 - **date** (coerced to a Date, required). New posts use a full ISO 8601 timestamp with the Asia/Jerusalem offset in effect at local noon on that date. Noon is `+03:00` (IDT) from the Friday before the last Sunday of March through the day before the last Sunday of October, and `+02:00` (IST) on every other date. Put the clock at noon or later (`T12:00:00` in the template). The site formats the date with `toLocaleDateString` and no `timeZone`, and the year grouping on `/writing/` uses `getFullYear()` the same way. GitHub Actions builds in UTC, so a timestamp just after midnight in Jerusalem falls on the previous UTC calendar day (and can land in the previous year). On a UTC build, `2016-01-04T00:04:10+02:00` displays as January 3, 2016. Older posts are a bad template: some are date-only (`2014-05-01`), some use US Eastern (`-04:00` / `-05:00`), and at least one December post carries `+03:00` (`git-commit-message-anti-patterns`).
 - **description** (string, default `""`). Write one. An empty description is omitted on the page, and the meta description falls back to `<title> — Ariel Caplan`.
 - **tags** (string array, default `[]`). The post page and `/writing/` do not render tags. They are copied into `/site-index.json`. Leave `[]` unless Ariel names tags.
-- **featured** (boolean, default `false`). Leave `false`. Post templates do not read this flag. `power-user-ai-under-2-a-day` is `featured: true` and is still absent from the homepage. Homepage placement is `featuredOrder`, below.
+- **featured** (boolean, default `false`). Leave `false`. Post templates do not read this flag. Homepage placement is `featuredOrder` in `src/pages/index.astro`, below.
 - **coverImage** (optional site path). Every current post sets it. The value is the public URL (`/images/posts/<slug>.jpg`), not the `public/` filesystem path. Without it, the post page omits the image, the `/writing/` row omits the thumbnail, the homepage card falls back to a plain title block, and social previews use the fallback below.
 - **coverAlt** (optional). When it is missing, the image alt is the post title. Write a real alt anyway.
 - **legacyPath** (optional string). Omit it. It is leftover metadata on migrated Octopress posts. No page reads it, and it does not create a redirect. Old URLs redirect only because they are listed in `src/config/legacy-redirects.ts`, wired through `astro.config.mjs`. A new post gets neither. To keep an old URL working, set `legacyPath` and add that path to the map.
@@ -76,14 +76,7 @@ Open Graph and Twitter Card images are `coverImage`. `src/pages/writing/[slug].a
 
 ## Homepage
 
-The Writing grid on `/` is the hardcoded `featuredOrder` list in `src/pages/index.astro`. It is four slugs. Today they are all non-AI posts:
-
-- `babys-first-keynote`
-- `why-i-created-dev-empathy-book-club`
-- `make-it-easy-to-do-the-right-thing`
-- `the-3-keys-to-software-quality`
-
-Re-read that array before asking, in case it has changed. Ariel's preference is to gradually replace non-AI entries with his best AI posts. When a new post might belong on the homepage, ask him whether it should, and which current slug to swap out. Leave `featuredOrder` unchanged until he names the one to replace. Setting `featured: true` does not add the post, and the list is not appended to.
+The Writing grid on `/` is the hardcoded `featuredOrder` list in `src/pages/index.astro`. Read that array there for the current slugs. Ariel's preference is to gradually replace non-AI entries with his best AI posts. When a new post might belong on the homepage, ask him whether it should, and which current slug to swap out. Leave `featuredOrder` unchanged until he names the one to replace. Setting `featured: true` does not add the post, and the list is not appended to.
 
 ## Preview
 
