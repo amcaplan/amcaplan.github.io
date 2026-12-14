@@ -2,7 +2,7 @@
 title: "Flag Your Features with Rollout and Degrade"
 date: "2015-01-14T13:05:10-05:00"
 event: "Ruby Talk · 2015"
-description: "Learn how to use Rollout and Degrade to manage your application's behavior at runtime"
+description: "Learn how to use Rollout and Degrade to manage your application's behavior at runtime."
 tags: []
 speakerdeckId: "de78df307d8c0132f67712a273297520"
 speakerdeckUrl: "https://speakerdeck.com/amcaplan/flag-your-features-with-rollout-and-degrade"

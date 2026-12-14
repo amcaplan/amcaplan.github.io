@@ -17,7 +17,7 @@ future you—will curse your name for an unhelpful commit message.
 Fortunately, many common harmful practices can be summed up into a few
 anti-patterns.  In this post, we'll cover 5 critical mistakes to avoid.
 
-### 1. The One-Liner
+## 1. The One-Liner
 
 One of the most common mistakes programmers make (not just junior developers!)
 is overuse of the `-m` flag.  It's awfully convenient to write out your message
@@ -48,7 +48,7 @@ editor below the message area.  It's not included in the message, just for me to
 see while I'm writing.  This way, I have a quick opportunity to look over all my
 changes and make sure my message properly reflects what changed in this commit.
 
-### 2. The File List
+## 2. The File List
 
 Commits are often headlined with `Update file.rb and other_file.js`.  This
 misses the point of a commit.
@@ -85,7 +85,7 @@ Making the point differently, the file list tells the How, but your commit
 history is about telling the What: What happened to this repo over the course of
 time?  How has it changed and developed?
 
-### 3. Bugfix
+## 3. Bugfix
 
 Very often we justify a quick "Bugfix" commit message with the thought that it's
 just a bugfix so it's not important.  That could not be further from the truth!
@@ -100,7 +100,7 @@ What steps did you take to ensure the bug won't happen again: Extra tests, a
 guard clause, a refactor to avoid the problem?  All of this is useful
 information when you need to revisit that code.
 
-### 4. "It was the best of times, it was the worst of times..."
+## 4. "It was the best of times, it was the worst of times..."
 
 This tip is simple: Keep it short!
 
@@ -119,7 +119,7 @@ Shakespeare wrote, "Brevity is the soul of wit."
 
 To get to the point: You have 1 line to work with, so get to the point!
 
-### 5. ABC123
+## 5. ABC123
 
 This one might be a little controversial, but hear me out.
 
@@ -181,7 +181,7 @@ you follow my suggestion in terms of ticket numbers, I consider it a best
 practice to make sure related commits are grouped linearly in your Git history.
 It will save you a lot of confusion in the long run.
 
-### Parting Thoughts
+## Parting Thoughts
 
 This might seem like a lot of nitpicking for not a lot of value. In truth, I
 can't guarantee immediate results because there won't be any. It takes time, and

@@ -1,7 +1,7 @@
 ---
 title: "Feature Flags in Ruby, Part II: How and Where"
 date: "2015-01-18T22:16:18-05:00"
-description: "How to integrate James Golick's `rollout` gem into your app, and some clever ways to interact with it."
+description: "How to integrate James Golick's rollout gem into your app, and some clever ways to interact with it."
 tags: []
 coverImage: "/images/posts/feature-flags-in-ruby-part-ii-how-and-where.jpg"
 coverAlt: "Gouache illustration of a sunlit geometric park rail yard where colorful enamel switch levers guide coral, butter-yellow, and mint-teal tramcars toward matching pastel geodesic domes"
@@ -9,14 +9,14 @@ legacyPath: "/blog/2015/01/19/feature-flags-in-ruby-part-ii-how-and-where/"
 ---
 
 *Note: Part II assumes familiarity with the idea of feature flags.  For the
-theoretical background, see [Part I] [feature flags part 1].*
+theoretical background, see [Part I][feature flags part 1].*
 
 Alright, you're convinced that feature flags are a necessary tool for your app.
-Let's discuss a gem, created by the late [James Golick] [james golick], which
+Let's discuss a gem, created by the late [James Golick][james golick], which
 make the process of feature flagging as simple as could be.
 
 ## Rollout: A Feature Flagging Tool
-[Rollout] [rollout] is a super-simple gem for feature flagging. To get started,
+[Rollout][rollout] is a super-simple gem for feature flagging. To get started,
 you'll need a redis instance accessible to your app.  You likely have this in
 place already.  If not, you can pass in a reference to any object that accepts
 `set` and `get` methods.  But as redis is becoming a more and more common part
@@ -30,19 +30,19 @@ Gemfile and `bundle install`.
 
 ### Instantiate the `rollout` object
 Next, assuming you have a `redis` variable which is an instance of
-[Redis] [redis gem]:
+[Redis][redis gem]:
 
 ```ruby
 rollout = Rollout.new(redis)
 ```
 
-and you have your `rollout` object.  The [official docs] [rollout global]
+and you have your `rollout` object.  The [official docs][rollout global]
 recommend assigning it to a global variable (`$rollout`), but if you'd rather
 avoid that, you can assign a `rollout` variable at the global scope.  (In a
 Rails app, this code would belong in an initializer.)
 
 ### Flipping Switches
-Now you get to become a [switch-flipper] [switch-flipper]!  Turning a feature on
+Now you get to become a [switch-flipper][switch-flipper]!  Turning a feature on
 or off is as simple as:
 ```ruby
 # activate for all users
@@ -118,7 +118,7 @@ end
 
 If `my_feature` is active, the controller does its usual work of calling models
 and views.  If `my_feature` is deactivated, the controller responds with a
-[503] [503].
+[503][503].
 This is a pretty clean example of an ["On/Off" feature flag][feature flag type].
 
 This pattern is very useful for experimental API endpoints, as well as debugging
@@ -163,7 +163,7 @@ practice, so let's not address it here.  But we can sometimes make the case that
 a decorator class is the right place for a feature flag.
 
 Let's say that our API currently returns a top-level JSON Array, which is a
-[Bad Practice™] [JSON arrays].  We want to follow the Good Practice and return
+[Bad Practice™][JSON arrays].  We want to follow the Good Practice and return
 a top-level JavaScript object.  But we realize that clients may not be ready to
 handle that.  We can set up a feature flag to switch over to the new format once
 our clients have had ample time to prepare:
@@ -188,7 +188,7 @@ class ResponseFormatter
 end
 ```
 
-This is a very clear example of a [This/That feature flag] [feature flag type].
+This is a very clear example of a [This/That feature flag][feature flag type].
 
 ## Back to Flipping Switches
 
@@ -249,14 +249,14 @@ Now, when I say `hubot activate a_feature`, it takes care of it, then responds,
 
 ## Wrapping Up
 We've discovered how to use rollout to easily turn bits of code on and off in a
-live application.  In [Part III] [feature flags part 3], we will discuss how to
+live application.  In [Part III][feature flags part 3], we will discuss how to
 automatically turn off feature flags when an external service experiences
 downtime.
 
 ***
 
-*Recently I gave a [talk] [nyc.rb talk] at [NYC.rb] [nyc.rb] about
-[James Golick] [james golick]'s `rollout` and `degrade` gems.  These posts are a
+*Recently I gave a [talk][nyc.rb talk] at [NYC.rb][nyc.rb] about
+[James Golick][james golick]'s `rollout` and `degrade` gems.  These posts are a
 rehash and expansion of the material delivered there.*
 
 *To learn more about James's life and the circumstances surrounding his untimely
@@ -265,9 +265,9 @@ passing, see the links below the [SpeakerDeck][SpeakerDeck].*
 [rollout]: https://github.com/FetLife/rollout
 [degrade]: https://github.com/jamesgolick/degrade
 
-[feature flags part 1]: /blog/2015/01/18/feature-flags-in-ruby-part-i-what-and-why/
-[feature flag type]: /blog/2015/01/18/feature-flags-in-ruby-part-i-what-and-why/#feature-flag-types
-[feature flags part 3]: /blog/2015/01/19/feature-flags-in-ruby-part-iii-who-automate-feature-flipping/
+[feature flags part 1]: /writing/feature-flags-in-ruby-part-i-what-and-why/
+[feature flag type]: /writing/feature-flags-in-ruby-part-i-what-and-why/#feature-flag-types
+[feature flags part 3]: /writing/feature-flags-in-ruby-part-iii-who-automate-feature-flipping/
 
 [redis gem]: https://github.com/redis/redis-rb
 [rollout global]: https://github.com/redis/redis-rb
@@ -277,7 +277,7 @@ passing, see the links below the [SpeakerDeck][SpeakerDeck].*
 
 [JSON arrays]: http://flask.pocoo.org/docs/0.10/security/#json-security
 
-[nyc.rb talk]: /talks/2015/01/14/flag-your-features-with-rollout-and-degrade
+[nyc.rb talk]: /talks/flag-your-features-with-rollout-and-degrade/
 [nyc.rb]: http://www.meetup.com/NYC-rb/
 [james golick]: http://jamesgolick.com
 [SpeakerDeck]: https://speakerdeck.com/amcaplan/flag-your-features-with-rollout-and-degrade

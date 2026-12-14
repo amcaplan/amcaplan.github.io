@@ -145,6 +145,12 @@
   border: 1px solid var(--border);
   border-radius: 0.75rem;
   padding: 1rem 1.125rem;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.prose-warm :where(iframe) {
+  max-width: 100%;
 }
 
 :root.dark .astro-code,

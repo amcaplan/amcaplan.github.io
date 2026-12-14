@@ -23,28 +23,46 @@ Go ahead, paste it into `irb` and check that it works.  I'll wait here.
 Wait, how _does_ that work?  Welcome to the wonderful world of BrainRuby.  Check
 out the explanatory video, or read on.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/hVrNnc26oTs" frameborder="0" allowfullscreen></iframe>
+<div class="not-prose my-6 max-w-[560px] aspect-video rounded-xl overflow-hidden border" style="border-color: var(--border);">
+  <iframe class="w-full h-full block" src="https://www.youtube.com/embed/hVrNnc26oTs" title="This Is Your Brain on Ruby explanatory video" allowfullscreen></iframe>
+</div>
 
-### The Inspiration
+## The Inspiration
 
 ***LANGUAGE WARNING!  Unlike my usual style, this post uses some particularly
 salty language.  Not by my choice, but because these are technical terms.  I've
 gone ahead and censored them for you.  Feel free to disable, though:***
-[<button>Toggle the Censoring</button>](javascript:toggleCensoring(\);)
+
+<div class="not-prose my-4">
+  <button
+    type="button"
+    id="toggle-censoring-btn"
+    aria-pressed="false"
+    onclick="toggleCensoring()"
+    class="sleek-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border cursor-pointer"
+    style="border-color: var(--border); background-color: var(--surface-card); color: var(--ink);"
+  >
+    Toggle the Censoring
+  </button>
+</div>
 
 <script type="text/javascript">
   // Toggle the content of all span.censored elements.
   // Thanks http://youmightnotneedjquery.com/ !
 
-  window.toggleCensoring = function(){
-    var elements = document.querySelectorAll(".censored");
-    Array.prototype.forEach.call(elements, function(el, i){
-      if (el.innerText === "uck") {
-        el.innerText = "***"
+  window.toggleCensoring = function () {
+    var elements = document.querySelectorAll('.censored');
+    var uncensored = false;
+    Array.prototype.forEach.call(elements, function (el) {
+      if (el.textContent === 'uck') {
+        el.textContent = '***';
       } else {
-        el.innerText = "uck"
+        el.textContent = 'uck';
+        uncensored = true;
       }
-   });
+    });
+    var btn = document.getElementById('toggle-censoring-btn');
+    if (btn) btn.setAttribute('aria-pressed', uncensored ? 'true' : 'false');
   };
 </script>
 
@@ -87,7 +105,7 @@ programming style that would follow 4 rules:
 3. No alphanumeric characters may be used.
 4. The list of allowed characters must be as short as possible.
 
-### The Challenge
+## The Challenge
 
 JSF<span class="censored">***</span> uses a simple strategy:
 
@@ -108,54 +126,51 @@ these 10 characters to work:
 
     $#<>{}/+"`
 
-### From 5 Characters to Any Ruby String
+## From 5 Characters to Any Ruby String
 
 All it takes to build a String in Ruby is 5 characters: `"<+/$`.  Let's take
 this one step at a time.
 
-<ol>
+1. You can create an empty String in Ruby using `""`.
 
-<li><p>You can create an empty String in Ruby using <code>""</code>.</p></li>
+2. If you shovel a number into a String, Ruby converts the number into the
+   character with that code, then adds it to the end of the String.  For example:
 
-<li><p>If you shovel a number into a String, Ruby converts the number into the
-character with that code, then adds it to the end of the String.  For example:</p>
-<p>
-```ruby
-'a'.ord
-#=> 97
-"" << 97
-#=> "a"
-```
-</p>
-<p>We can repeat this as many times as we want:</p>
-<p>
-```ruby
-"" << 112 << 117 << 116 << 115
-#=> "puts"
-```
-</p>
-<p>Finally, we can replace a number with <code>1+1+1+1...</code> so along with
-stripping out unnecessary whitespace, that previous code sample becomes:</p>
-<p>
-```ruby
-""<<1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1<<1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1<<1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1<<1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1
-#=> "puts"
-```
-</p>
-<p>Now we're down to just a single numeric character.  How do we eliminate it?</p></li>
+   ```ruby
+   'a'.ord
+   #=> 97
+   "" << 97
+   #=> "a"
+   ```
 
-<li><p>Ruby has a number of "magic" global variables.  One is `$$`, which stores the
-PID of the currently running Ruby process.  That doesn't do much for us, since
-it will be different every time.  However, thanks to math, `$$/$$` will equal 1
-every time.  Replacing every 1 with `$$/$$`:
-```ruby
-""<<$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$<<$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$<<$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$<<$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$
-#=> "puts"
-```
-</p></li>
-</ol>
+   We can repeat this as many times as we want:
 
-### How to Eval Anything, Sort Of
+   ```ruby
+   "" << 112 << 117 << 116 << 115
+   #=> "puts"
+   ```
+
+   Finally, we can replace a number with `1+1+1+1...` so along with
+   stripping out unnecessary whitespace, that previous code sample becomes:
+
+   ```ruby
+   ""<<1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1<<1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1<<1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1<<1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1
+   #=> "puts"
+   ```
+
+   Now we're down to just a single numeric character.  How do we eliminate it?
+
+3. Ruby has a number of "magic" global variables.  One is `$$`, which stores the
+   PID of the currently running Ruby process.  That doesn't do much for us, since
+   it will be different every time.  However, thanks to math, `$$/$$` will equal 1
+   every time.  Replacing every 1 with `$$/$$`:
+
+   ```ruby
+   ""<<$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$<<$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$<<$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$<<$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$+$$/$$
+   #=> "puts"
+   ```
+
+## How to Eval Anything, Sort Of
 
 Now that we can write any program, we just have to `eval` our String.  How can
 we do that?
@@ -164,48 +179,45 @@ I don't think Ruby has any built-in way of accessing `eval` without using alpha
 characters, so that option is out.  However, a few clever hacks will get us
 there.
 
-<ol>
-<li><p>We can use backticks to execute a new program on the command line:</p>
-<p>
-```ruby
-`echo "Hello"`
-#=> "Hello\n"
-```
-</p>
-<p>Backticks also support interpolation:</p>
-<p>
-```ruby
-str = '"Hello"'
-`echo #{str}`
-#=> "Hello\n"
-```
-</p>
-<p>So we can interpolate the program we've created within backticks.  We're
-almost there!</p>
-</li>
+1. We can use backticks to execute a new program on the command line:
 
-<li><p>The command line will expect shell scripts, not Ruby programs.  But the
-ruby executable has a <code>-e</code> flag which lets you include your Ruby
-program in your invocation of Ruby:</p>
-<p>
-```sh
-$ ruby -e "puts 'Hello World'"
-Hello World
-```
-</p>
-<p>So for the program <code>puts 'Hello World'</code>, we assemble the String
-<code>ruby -e "puts 'Hello World'"</code>, and feed that into our backticks.
-Since the String is dynamically generated as described in the previous section,
-we'll have to use interpolation to make that happen.</p></li>
+   ```ruby
+   `echo "Hello"`
+   #=> "Hello\n"
+   ```
 
-<li><p>We're not out of the woods yet!  The program will execute just fine, but
-the backticks method returns a String containing the output rather than actually
-printing it out.  To solve this, we'll need to preface our program with
-<code>$><<</code>.  <code>$></code> is another "magic" global variable,
-representing standard out.  <code><<</code> is just the usual shovel operator.
-Taken as a whole, <code>$><<</code> is the equivalent of <code>puts</code>.  So
-Ruby will run our program, then output the results to standard out!</p></li>
-</ol>
+   Backticks also support interpolation:
+
+   ```ruby
+   str = '"Hello"'
+   `echo #{str}`
+   #=> "Hello\n"
+   ```
+
+   So we can interpolate the program we've created within backticks.  We're
+   almost there!
+
+2. The command line will expect shell scripts, not Ruby programs.  But the
+   ruby executable has a `-e` flag which lets you include your Ruby
+   program in your invocation of Ruby:
+
+   ```sh
+   $ ruby -e "puts 'Hello World'"
+   Hello World
+   ```
+
+   So for the program `puts 'Hello World'`, we assemble the String
+   `ruby -e "puts 'Hello World'"`, and feed that into our backticks.
+   Since the String is dynamically generated as described in the previous section,
+   we'll have to use interpolation to make that happen.
+
+3. We're not out of the woods yet!  The program will execute just fine, but
+   the backticks method returns a String containing the output rather than actually
+   printing it out.  To solve this, we'll need to preface our program with
+   `$><<`.  `$>` is another "magic" global variable,
+   representing standard out.  `<<` is just the usual shovel operator.
+   Taken as a whole, `$><<` is the equivalent of `puts`.  So
+   Ruby will run our program, then output the results to standard out!
 
 Taken in sum, we can insert our program into this ERB template:
 ```erb
@@ -216,13 +228,13 @@ and everything should run as expected!
 This is exactly how the BrainRuby generator works.  Check it out
 [on GitHub][BrainRuby on GitHub] and play around with it!
 
-### Remaining Challenges
+## Remaining Challenges
 
 BrainRuby has one noteworthy flaw: Since everything is run in a separate
 process, a BrainRuby file can't require and use something from another BrainRuby
 file.  Maybe you'll figure out how to solve that problem!
 
-### Why?
+## Why?
 
 BrainRuby won't be directly useful in your daily development work (I hope!).
 But it's an interesting experiment that taught me a lot about some lesser-known

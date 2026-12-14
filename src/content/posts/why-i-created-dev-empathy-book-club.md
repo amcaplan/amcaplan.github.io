@@ -46,7 +46,7 @@ marketing, sales, or customer support. It's building bridges, enabling people of
 varied backgrounds and skills, each with their own perspectives and spheres of
 understanding, to work together through effective communication.
 
-### A Series of Fortunate Events
+## A Series of Fortunate Events
 As I continued to mature and advance in my career, I ended up taking on the role
 of a more senior developer and mentor, as well as having more say in the work
 I was doing.  Although I saw myself taking on more responsibility, there was no
@@ -87,7 +87,7 @@ got a bit of free marketing.
 
 Then everyone went home, and the real work began.
 
-### Down to Reality
+## Down to Reality
 Reading a dense book and actually trying to incorporate some ideas into your
 life every 2 months is a reasonable but still significant commitment.
 Even more difficult is coordinating with other people to make time for a panel
@@ -107,7 +107,7 @@ resulting in 5 instead of 6 books covered over the last year. We're hoping to do
 better this year, to provide a more consistent experience for participants in
 the club.
 
-### This Just Got Real
+## This Just Got Real
 While being part of Dev Empathy Book Club, I took on an informal team lead role
 within my working group. Since we went through a few management-related books at
 the same time (_The Mythical Man-Month_, _Radical Candor_, _Peopleware_), I had
@@ -125,7 +125,7 @@ walk into the role as an expert (it takes a lot of experience to get there!), I
 could consider myself educated enough to know how to learn the rest. A year of
 investment truly paid off.
 
-### What Are You Waiting For?
+## What Are You Waiting For?
 Even if management will never be your thing, soft skills are the big
 differentiator between people who write code and people who solve real-world
 problems using code. They might save you wasted years of effort by solving the

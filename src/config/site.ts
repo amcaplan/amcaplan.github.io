@@ -17,3 +17,18 @@ export const siteConfig = {
     accessKey: '58eddcff-ccba-43a3-9080-b699f418ec5e',
   },
 } as const;
+
+export const personJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteConfig.author,
+  url: siteConfig.url,
+  description: siteConfig.tagline,
+  image: new URL('/images/headshot.jpg', siteConfig.url).href,
+  sameAs: [
+    siteConfig.social.linkedin,
+    siteConfig.social.github,
+    siteConfig.social.speakerdeck,
+    siteConfig.social.twitter,
+  ],
+};

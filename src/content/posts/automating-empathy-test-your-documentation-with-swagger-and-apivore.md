@@ -30,7 +30,7 @@ reasonably be expected to keep it all in our heads.
 
 Until now.
 
-### Introducing Swagger
+## Introducing Swagger
 
 [Swagger](http://swagger.io), also known as OpenAPI, is a nifty tool to help you
 write the docs for RESTful APIs.  It ultimately boils down to a JSON endpoint in
@@ -61,7 +61,7 @@ that.  (I am!)
 
 But we haven't even hit the coolest thing about Swagger, which is:
 
-### Documentation as Specification
+## Documentation as Specification
 
 There are [a host of OSS libraries around Swagger](http://swagger.io/open-source-integrations/)
 for nearly any language used in modern web development.  I'll focus on Ruby, but
@@ -163,7 +163,7 @@ When you validate a path, Apivore will check that the status code and format of
 the response exactly match your Swagger specification, including required keys
 and data types.  Any deviance is noted in a failure message with a helpful diff.
 
-### Why Bother?
+## Why Bother?
 
 This may seem like a lot of work.  But you know what's a lot more work?  Dealing
 with annoyed customers and clients who find the API doesn't work as expected.
@@ -189,7 +189,7 @@ happening again.
 Rather than driving ourselves crazy keeping code and documentation in sync, why
 not leverage our documentation to help us write better code?
 
-### Why Not Use Auto-Generated Docs?
+## Why Not Use Auto-Generated Docs?
 
 Some will argue that this approach is backwards.  Isn't the code the main thing?
 Why do we want to maintain documentation plus specs around it?  There are tools
@@ -209,69 +209,70 @@ design, focused directly on the ultimate value you provide your API clients.
 I've found this practice also dramatically speeds up new development on the
 project.
 
-### #Protips
+## #Protips
 
 There are a few gotchas with Apivore, so let me be upfront and help you make the
 most of your docspec experience:
 
-<ol>
-<li><p>Apivore doesn't test query parameters.  Sorry.  I've filed a
-<a href="https://github.com/westfieldlabs/apivore/issues/91">GitHub Issue</a>
-complaining about it, but so far no dice.  I think it would be even more useful
-if it did validate query parameters, but I find it pretty awesome even without
-that feature.</p></li>
+1. Apivore doesn't test query parameters.  Sorry.  I've filed a
+   [GitHub Issue](https://github.com/westfieldlabs/apivore/issues/91)
+   complaining about it, but so far no dice.  I think it would be even more useful
+   if it did validate query parameters, but I find it pretty awesome even without
+   that feature.
 
-<li><p>Apivore specs need to run using RSpec's <code>defined</code> order,
-meaning they'll run from top to bottom every time.  This exposes you to false
-success, because you won't detect order-dependent failures.  You can get around
-this by running all the endpoint specs within an RSpec <code>context</code> that
-uses <code>order: random</code>, so just the last spec will always go last, but
-everything else will be randomized.
-</li></p>
+2. Apivore specs need to run using RSpec's `defined` order,
+   meaning they'll run from top to bottom every time.  This exposes you to false
+   success, because you won't detect order-dependent failures.  You can get around
+   this by running all the endpoint specs within an RSpec `context` that
+   uses `order: random`, so just the last spec will always go last, but
+   everything else will be randomized.
 
-<li></p>It can get irritating to merge multiple kinds of params every time.  I
-use a few <code>let</code> statements for all Apivore specs to help keep
-individual specs clean:
+3. It can get irritating to merge multiple kinds of params every time.  I
+   use a few `let` statements for all Apivore specs to help keep
+   individual specs clean:
 
-```ruby
-let(:url_params) {{}}
-let(:headers) {{}}
-let(:query_string_params) {{}}
-let(:data_params) {{}}
-let(:params) {
-  url_params.merge(
-    '_headers' => headers,
-    '_query_string' => query_string_params.to_query,
-    '_data' => data_params
-  )
-}
-```
+   ```ruby
+   let(:url_params) {{}}
+   let(:headers) {{}}
+   let(:query_string_params) {{}}
+   let(:data_params) {{}}
+   let(:params) {
+     url_params.merge(
+       '_headers' => headers,
+       '_query_string' => query_string_params.to_query,
+       '_data' => data_params
+     )
+   }
+   ```
 
-Then, I simply override the special params hashes where necessary.</p></li>
+   Then, I simply override the special params hashes where necessary.
 
-<li><p>You'll find that your Apivore specs quickly become way too big for one file.
-I've found RSpec's shared examples work quite well.  First, for semantics, I
-aliased <code>it_behaves_like</code> to <code>it_serves_up</code>, so my
-endpoint specs look like:</p>
-```ruby
-context 'has valid paths', order: :random do
-  it_serves_up 'posts endpoints'
-  it_serves_up 'comments endpoints'
-  # etc.
-end
-```
-<p>For organization purposed, I define the shared examples in a
-<code>spec/requests/api</code> directory, and make sure they have names that
-don't end in <code>_spec.rb</code>.  Finally, I require all those examples
-before running my specs:</p>
-```ruby
-current_dir = File.dirname(File.expand_path(__FILE__))
-Dir[current_dir + '/api/*.rb'].each do |file|
-  require file
-end
-```
-<p>Now I just defined shared examples in those directories.</p></li>
-</ol>
+4. You'll find that your Apivore specs quickly become way too big for one file.
+   I've found RSpec's shared examples work quite well.  First, for semantics, I
+   aliased `it_behaves_like` to `it_serves_up`, so my
+   endpoint specs look like:
+
+   ```ruby
+   context 'has valid paths', order: :random do
+     it_serves_up 'posts endpoints'
+     it_serves_up 'comments endpoints'
+     # etc.
+   end
+   ```
+
+   For organization purposed, I define the shared examples in a
+   `spec/requests/api` directory, and make sure they have names that
+   don't end in `_spec.rb`.  Finally, I require all those examples
+   before running my specs:
+
+   ```ruby
+   current_dir = File.dirname(File.expand_path(__FILE__))
+   Dir[current_dir + '/api/*.rb'].each do |file|
+     require file
+   end
+   ```
+
+   Now I just defined shared examples in those directories.
 
 With all these special modifications, here's a sample `spec/requests/api_spec.rb`
 for a Rails app:
@@ -313,7 +314,7 @@ end
 
 with actual specs defined in shared examples elsewhere.
 
-### How Do I Get Started?
+## How Do I Get Started?
 
 Luckily this isn't too complicated, and there's plenty of Googlable help.  You
 have 2 basic approaches: Either integrate deeply with your programming language,
@@ -334,7 +335,7 @@ There is a learning curve to understand how to use Swagger, but the tooling is
 fantastic, which helps a lot.  I'd recommend looking at a sample specification
 to get a feel for it, then edit to match your own API.
 
-### A Shift in Perspective
+## A Shift in Perspective
 
 Working with Swagger has changed how I think about the API I work on every day.
 I often used to fall into the trap of thinking we're building it to build it,

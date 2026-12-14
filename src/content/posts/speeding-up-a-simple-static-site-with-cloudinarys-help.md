@@ -8,7 +8,7 @@ coverAlt: "Gouache illustration of heavy gray stone picture frames passing throu
 legacyPath: "/blog/2019/01/24/speeding-up-a-simple-static-site-with-cloudinarys-help/"
 ---
 
-### Diagnosing The Patient
+## Diagnosing The Patient
 For the last 2 years, I've run [Dev Empathy Book Club](https://devempathybook.club),
 and the site hasn't changed much. I've tried to keep it low-effort so I can focus
 on the community and the content we're producing. One casualty of this was that
@@ -37,7 +37,7 @@ All this meant slower load times, and lower scores in search results. There was
 no good reason for it, except that I didn't have the know-how to improve things,
 or the time to learn how to do it.
 
-### Enter Cloudinary
+## Enter Cloudinary
 Cloudinary is a robust but easy-to-use service to upload, transform, and serve
 images and videos. The free tier contains way more than you'll ever need for a
 simple static site, so it's a great choice for e.g. personal sites with a few
@@ -81,7 +81,9 @@ https://res.cloudinary.com/caplan/image/upload/ninja-images/ninja-cropped.png
 
 Much better! Here's the result:
 
-![ninja image served via Cloudinary](https://res.cloudinary.com/caplan/image/upload/ninja-images/ninja-cropped.png)
+![ninja image served locally](/images/ninja-cropped.png)
+
+*(Editor's note: The original `caplan` Cloudinary demo account URLs are no longer active, so these sample images are served locally while preserving the original Cloudinary URLs in the code examples.)*
 
 Now comes the fun part.
 
@@ -93,7 +95,7 @@ For example, by adding `/w_100` before the image location, we creates a
 https://res.cloudinary.com/caplan/image/upload/w_100/ninja-images/ninja-cropped.png
 ```
 
-![small ninja image](https://res.cloudinary.com/caplan/image/upload/w_100/ninja-images/ninja-cropped.png)
+<img src="/images/ninja-cropped.png" alt="small ninja image" width="100" style="width: 100px; height: auto;" />
 
 You can crop, set gravity (focusing on a region of the image or on human faces),
 scale, add text layers or image overlays, and do a whole bunch more awesome
@@ -139,35 +141,35 @@ quite thorough and the system is really powerful.
 To see a real-life example for what this might look like, check out [the CSS for
 Dev Empathy Book Club's site on GitHub](https://github.com/dev-empathy-book-club/dev-empathy-book-club.github.io/blob/d78cf21daaa53ffe1d82059dadc3316fcccb9fa5/css/airspace.css#L866-L940).
 
-### The Gravatar Challenge
+## The Gravatar Challenge
 At first I assumed that [Gravatars](https://www.gravatar.com) (we display a few)
 on the site would work the same way, but I soon realized there is a big problem
 with Gravatar. The URL for an image looks something like this:
 
 ```
-http://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=200
+https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=200
 ```
 
 with this result:
 
-![Ariel Caplan 200-pixel gravatar](http://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=200)
+![Ariel Caplan 200-pixel gravatar](https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=200)
 
 If I want a larger version, I just change the `s` query param. So for a 400px
 square, I'd use this URL:
 
 ```
-http://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=400
+https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=400
 ```
 
-![Ariel Caplan 400-pixel gravatar](http://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=400)
+![Ariel Caplan 400-pixel gravatar](https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=400)
 
 Lacking the `s` parameter, Gravatar defaults to an 80px square:
 
 ```
-http://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg
+https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg
 ```
 
-![Ariel Caplan 80-pixel gravatar](http://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg)
+![Ariel Caplan 80-pixel gravatar](https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg)
 
 If you try to fetch a large Gravatar avatar with Cloudinary, here's the result:
 
@@ -175,7 +177,9 @@ If you try to fetch a large Gravatar avatar with Cloudinary, here's the result:
 https://res.cloudinary.com/caplan/image/fetch/https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=400
 ```
 
-![Ariel Caplan 80-pixel gravatar fetched through Cloudinary](https://res.cloudinary.com/caplan/image/fetch/https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=400)
+![Ariel Caplan 80-pixel gravatar](https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg)
+
+*(Editor's note: Since the original `caplan` Cloudinary demo account is no longer active, the expected 80px and 400px outputs below are shown directly from Gravatar.)*
 
 What happened? Cloudinary treats `?s=400` as a meaningless parameter passed to
 Cloudinary, and doesn't forward it to Gravatar.
@@ -186,7 +190,7 @@ This can be fixed, though, by URL-encoding the `?` character as `%3F`, like so:
 https://res.cloudinary.com/caplan/image/fetch/https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg%3Fs=400
 ```
 
-![Ariel Caplan 80-pixel gravatar fetched through Cloudinary](https://res.cloudinary.com/caplan/image/fetch/https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg%3Fs=400)
+![Ariel Caplan 400-pixel gravatar](https://secure.gravatar.com/avatar/7b5a451ee25044b9c869e3e98b79425d.jpg?s=400)
 
 This technique should work for any characters you might need to include in the
 fetch URL.
@@ -217,7 +221,7 @@ https://res.cloudinary.com/caplan/image/gravatar/w_400/7b5a451ee25044b9c869e3e98
 Of course, once you've done this, you can use `f_auto` and `q_auto` to optimize
 images further and reduce bandwidth use. Neat!
 
-### Not Just for Images!
+## Not Just for Images!
 One little-known fact about Cloudinary: They can serve anything via CDN, not just
 images and video! So if you have JS or CSS files, you can serve them through
 Cloudinary's CDN in the same fashion as mentioned above for images: Set up an
@@ -242,7 +246,7 @@ few files that are loaded directly from GitHub Pages, but things that won't
 change frequently (or ever) are served via Cloudinary's CDN. You can see the code
 [here](https://github.com/dev-empathy-book-club/dev-empathy-book-club.github.io/blob/d78cf21daaa53ffe1d82059dadc3316fcccb9fa5/_includes/head.html#L36-L56).
 
-### Cut Waste
+## Cut Waste
 You might notice, if you looked at the code from the last section, that a number
 of lines were commented out. It turns out that the Jekyll template I used bundled
 with it a number of JS/CSS frameworks and plugins I didn't actually use. Removing
@@ -250,7 +254,7 @@ them reduced the total page load size, and makes the page run faster, since
 there's less for the CPU to worry about. As they say, no code is faster than no
 code!
 
-### The Outcome
+## The Outcome
 I wouldn't call the site blazing-fast now, but its PageSpeed mobile score went
 up from 30 to 50 in a few simple steps taking a couple hours total. There are
 more things to optimize, but these quick tricks helped bring down page load time

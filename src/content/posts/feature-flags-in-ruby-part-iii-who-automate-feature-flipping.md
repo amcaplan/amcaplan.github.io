@@ -1,7 +1,7 @@
 ---
 title: "Feature Flags in Ruby, Part III: Who? (Automate Feature Flipping)"
 date: "2015-01-19T16:49:19-05:00"
-description: "A primer on the use of James Golick's `degrade` gem to automate feature flipping."
+description: "A primer on the use of James Golick's degrade gem to automate feature flipping."
 tags: []
 coverImage: "/images/posts/feature-flags-in-ruby-part-iii-who-automate-feature-flipping.jpg"
 coverAlt: "Gouache illustration of a sky-high glass control pavilion where an emerald-and-brass mechanical bird flips a glowing amber switch to divert a stormy violet lightning channel into calm rainbow clarity"
@@ -9,16 +9,16 @@ legacyPath: "/blog/2015/01/19/feature-flags-in-ruby-part-iii-who-automate-featur
 ---
 
 *Note: Part III assumes familiarity with the idea of feature flags, and their
-practical implementation using the [rollout gem] [rollout].  For the
-theoretical background, see [Part I] [feature flags part 1].  For more info
-about rollout, see [Part II] [feature flags part 2].*
+practical implementation using the [rollout gem][rollout].  For the
+theoretical background, see [Part I][feature flags part 1].  For more info
+about rollout, see [Part II][feature flags part 2].*
 
 You have feature flags in your application, letting you turn off calls to
 external services as necessary.  How can we make this happen automatically?
 
 ## Degrade: An Amputation Tool
 
-[Degrade] [degrade] exists to cut off error-prone external services when they
+[Degrade][degrade] exists to cut off error-prone external services when they
 fail.  Let's go through a demo of how we might use it.
 
 Before starting, we should note that redis is absolutely required to use
@@ -30,7 +30,7 @@ install`.
 
 ### Instantiate the `degrade` object
 Next, assuming you have a `redis` variable which is an instance of
-[Redis] [redis gem]:
+[Redis][redis gem]:
 
 ```ruby
 degrade_my_feature = Degrade.new(
@@ -65,7 +65,7 @@ end
 
 It will run the block without impacting the return value, only pausing to mark
 whether the block raised one of the specified errors.  As you can see from
-[the source code] [degrade#perform source code] for `#perform`:
+[the source code][degrade#perform source code] for `#perform`:
 
 ```ruby
 def perform
@@ -128,7 +128,7 @@ degrade_my_feature = Degrade.new(
 There is one catch to be aware of when reactivating.  Degrade does not
 automatically reset the sample when it runs the `failure_strategy`.  It has a
 private method to do that (after it hits the sample size max), but we'll respect
-that method's privacy.  Here's what [that method] [degrade reset sample] looks
+that method's privacy.  Here's what [that method][degrade reset sample] looks
 like:
 
 ```ruby
@@ -140,7 +140,7 @@ def reset_sample
 end
 ```
 
-If we [dive deeper] [degrade keys], we'll see that `requests_key` and
+If we [dive deeper][degrade keys], we'll see that `requests_key` and
 `failures_key` are:
 
 ```ruby
@@ -205,8 +205,8 @@ Let me know about your experiences in the comments!
 
 ***
 
-*Recently I gave a [talk] [nyc.rb talk] at [NYC.rb] [nyc.rb] about
-[James Golick] [james golick]'s `rollout` and `degrade` gems.  These posts are a
+*Recently I gave a [talk][nyc.rb talk] at [NYC.rb][nyc.rb] about
+[James Golick][james golick]'s `rollout` and `degrade` gems.  These posts are a
 rehash and expansion of the material delivered there.*
 
 *To learn more about James's life and the circumstances surrounding his untimely
@@ -215,8 +215,8 @@ passing, see the links below the [SpeakerDeck][SpeakerDeck].*
 [rollout]: https://github.com/FetLife/rollout
 [degrade]: https://github.com/jamesgolick/degrade
 
-[feature flags part 1]: /blog/2015/01/18/feature-flags-in-ruby-part-i-what-and-why/
-[feature flags part 2]: /blog/2015/01/18/feature-flags-in-ruby-part-ii-how-and-where/
+[feature flags part 1]: /writing/feature-flags-in-ruby-part-i-what-and-why/
+[feature flags part 2]: /writing/feature-flags-in-ruby-part-ii-how-and-where/
 
 [redis gem]: https://github.com/redis/redis-rb
 
@@ -224,7 +224,7 @@ passing, see the links below the [SpeakerDeck][SpeakerDeck].*
 [degrade reset sample]: https://github.com/jamesgolick/degrade/blob/master/lib/degrade.rb#L56-L61
 [degrade keys]: https://github.com/jamesgolick/degrade/blob/master/lib/degrade.rb#L31-L37
 
-[nyc.rb talk]: /talks/2015/01/14/flag-your-features-with-rollout-and-degrade
+[nyc.rb talk]: /talks/flag-your-features-with-rollout-and-degrade/
 [nyc.rb]: http://www.meetup.com/NYC-rb/
 [james golick]: http://jamesgolick.com
 [SpeakerDeck]: https://speakerdeck.com/amcaplan/flag-your-features-with-rollout-and-degrade

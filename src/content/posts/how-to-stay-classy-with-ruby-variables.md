@@ -76,7 +76,7 @@ Llama.new.legs # => 8
 
 Hmmmmmm, not exactly what we wanted.  How did we end up with an 8-legged llama?
 
-[![8-legged llama](http://amcaplan.files.wordpress.com/2014/05/8legllamab.jpg?w=245)](https://amcaplan.files.wordpress.com/2014/05/8legllamab.jpg)
+[![8-legged llama](https://amcaplan.files.wordpress.com/2014/05/8legllamab.jpg?w=245)](https://amcaplan.files.wordpress.com/2014/05/8legllamab.jpg)
 
 Well, it turns out that Ruby class variables don't play very nicely with inheritance.  Essentially, they are shared by any class in an inheritance chain.  So when we defined `@@legs` in `Octopus`, it changed `@@legs` in `Animal` and, by extension, `@@legs` in `Llama`.  (Technically, if `Animal` doesn't define a class variable, `Llama` and `Octopus` won't share that variable.  But going down that path is just begging for trouble, because you never know when someone down the road will add `@@legs` to Animal and open up a huge can of worms.)  I have heard this described as "leaky inheritance," though I have yet to see it in writing.
 

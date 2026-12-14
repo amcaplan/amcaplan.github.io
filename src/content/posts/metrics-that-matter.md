@@ -27,7 +27,7 @@ We should judge the utility of metrics by the results they incentivize.  These
 metrics are meant to encourage individual performance, but from a company's
 perspective, the goal should be total performance as a team.
 
-### How Does An Ideal Team Behave?
+## How Does An Ideal Team Behave?
 
 If we want to encourage teams to work together and successfully create value, we
 would be well advised to consider what we actually care about in a team.
@@ -46,7 +46,7 @@ is really best for the product, being involved in the design process
 
 Let's consider metrics that best incentivize those goals.
 
-### Sharing
+## Sharing
 
 The team should be sure to avoid islands of knowledge, where only one or two
 developers are capable of working on a particular area of the product.
@@ -66,7 +66,7 @@ exposure to more of your company's codebase(s).  (Note: The obvious exception
 here would be new hires.  In that case, the usual questions of onboarding
 methodology are more appropriate trains of thought.)
 
-### Communication
+## Communication
 
 This one is hard to quantify, right?  Well, luckily, quantification isn't the
 point.  What metric might we use to incentivize communication?
@@ -96,7 +96,7 @@ ideas, that should be shared with others, properly hashed out, and reflected in
 the story writeup, not just included in a pull request and shipped without
 discussion.
 
-### Code Quality
+## Code Quality
 
 Ah, code quality.  Everyone seems to have come up with their own metric.  I have
 personally lost all faith that it can be measured directly, although tools like
@@ -121,7 +121,7 @@ is held responsible together, a proper pull request process is inevitable, and
 the team will demand robust testing and continuous integration as well.  Who
 wants to get stuck with misbehaving code that hurts everyone's productivity?
 
-### Creativity
+## Creativity
 
 Pretty cool, a metric designed to encourage developers to rebel against their PM
 masters!  Well, unfortunately, this is going to be rather boring.  I can't give
@@ -139,7 +139,7 @@ monkeys who couldn't possibly understand anything about real people who use
 technology.  Of course, the latter might be bad for recruitment, which
 ultimately hurts the Code Quality metric...
 
-### Efficiency
+## Efficiency
 
 This one is pretty simple.  It boils down to two questions:
 
@@ -151,7 +151,7 @@ are spending a healthy quantity of time coding, following the principles
 outlined above, we can all be adults and rely on developers to do their jobs.
 Hopefully we are hiring productive, intelligent, and trustworthy people.
 
-### Pulling It All Together
+## Pulling It All Together
 
 Sorry I lied with the title here.  Admittedly, these are not all metrics.  But
 if we compare developers with other creative professionals, the whole idea of

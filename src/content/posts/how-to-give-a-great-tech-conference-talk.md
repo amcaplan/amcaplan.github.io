@@ -28,7 +28,7 @@ lose the opportunity to build off the speaker-audience interaction.
 
 What's a speaker to do?
 
-### One Core Principle
+## One Core Principle
 
 I have to admit something upfront.  This post isn't really about how to give a
 great conference talk per se.  It's about how to give a conference talk I'm
@@ -69,7 +69,7 @@ their own lives.
 
 Tell a story.
 
-### Story Type 1: The Audience as Protagonist
+## Story Type 1: The Audience as Protagonist
 
 No blog post about stories would be complete without a few personal stories,
 right?  Well, get ready, because here they come!
@@ -106,7 +106,7 @@ simple value proposition which I truly believed in, and the result was that
 every chair in the workshop had a butt in it, and 130 people walked out having
 built their first Rails engine.
 
-### Story Type 2: The Code as Protagonist
+## Story Type 2: The Code as Protagonist
 
 I'd like to focus for a moment on a feature of the Rails engines talk which
 stood out dramatically for me.
@@ -155,7 +155,7 @@ then building out the solution incrementally.  Don't just show what your code
 does; talk about the obstacles it has to overcome, and the process of getting
 there.
 
-### Story Type 3: The Speaker as Protagonist
+## Story Type 3: The Speaker as Protagonist
 
 My most recent talk was given at WindyCityRails 2016 then repeated (and
 improved!) at RubyConf 2016.  The approach here was different.  The subject of
@@ -209,7 +209,7 @@ As a speaker, you may be afraid to make your talk too personal.
 mostly or entirely follow a narrative or set of highly personal narratives.  And
 they're all the more engaging for it.
 
-### A Story Within a Story
+## A Story Within a Story
 
 You don't have to choose just one method or one story.  Even within a story, you
 can use a deeper level of story to great effect.
@@ -238,7 +238,7 @@ where (just after the 20-minute mark) [the speaker](https://twitter.com/pyluftig
 uses a personal anecdote to illustrate both ineffective and effective feedback.
 The story drives home the ideas conveyed earlier in the entire talk.
 
-### Writing Your Story
+## Writing Your Story
 
 Great talks aren't made in a day, or even a few days.  It can take years to
 write a great talk.  The best talks aren't from people who woke up with bright

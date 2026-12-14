@@ -59,7 +59,7 @@ There are many ways of becoming better.  You can get ideas from articles and
 conference lectures, books and blog posts.  But there is a jump to be made from
 the theoretical to the practical.
 
-#### What is "good code"?
+### What is "good code"?
 
 Good code, among other qualities, is modular and intuitive.
 
@@ -77,7 +77,7 @@ someone new to the codebase to interpret and reason about.  Clever hacks or
 thrown-together solutions are generally not intuitive, and tough to modify
 later.
 
-#### So what does TDD have to do with all this?
+### So what does TDD have to do with all this?
 TDD enforces (as much as is possible to enforce such things) code which is
 modular and intuitive.
 
@@ -142,7 +142,7 @@ further."  If you invest in the quality of code review on your submissions, you
 will be rewarded with plenty of free advice on how to make your next bit of work
 even better.
 
-#### Look Into Your Future...
+### Look Into Your Future...
 
 Beyond the basic point of just being a good teammate, there is another
 compelling reason to write clear, thorough commit and PR messages: The next
@@ -190,7 +190,7 @@ that they are no good, or at the very least so inferior to senior developers
 that nothing they themselves say could possibly be of interest to others with
 more experience.  Yet that could not be farther from the truth.
 
-#### Junior Devs: A Critical Voice In Our Community
+### Junior Devs: A Critical Voice In Our Community
 
 Junior developers need to understand: Your ideas are valuable.  You came into
 this profession, this artisans' guild, because you find beauty in well-organized
@@ -211,7 +211,7 @@ excitement of their earlier coding days.
 So even if you speak about a technical topic they are thoroughly familiar with,
 senior developers will still enjoy your presentation.
 
-#### Senior Devs: Seeing Beyond the Pedestal
+### Senior Devs: Seeing Beyond the Pedestal
 
 If you are not yet convinced, let me offer another argument.
 

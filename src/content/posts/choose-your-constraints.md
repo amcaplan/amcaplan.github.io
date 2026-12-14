@@ -38,7 +38,7 @@ Hold that thought; let's talk for a moment about the most significant force
 behind your (and all developers') frustrations, and how it underlies the factors
 you've chosen.
 
-### The Triple Constraint
+## The Triple Constraint
 
 The Triple Constraint, also known as the Project Management Triangle, is
 well-known as a classic line developers tell overzealous managers:
@@ -65,7 +65,7 @@ Let's see how the Triple Constraint applies to the problems you've selected:
 So it looks like <span id="biggest-problems"></span>.  With that in mind, let's
 think about a more active approach to controlling and choosing our constraints.
 
-### Constraints: A Choice of Which, Not Whether
+## Constraints: A Choice of Which, Not Whether
 
 The point of the Triple Constraint is to emphasize that constraints will exist
 on every project, and we are responsible for managing them realistically.  There
@@ -87,7 +87,7 @@ your efforts reflect the true business priorities.  Attempting to maximize all
 three is impossible and will usually lead to significant shortcomings in all
 three areas.
 
-### Adding More Constraints
+## Adding More Constraints
 
 This is the Tweetstorm (yes, my own) that originally got me thinking:
 
@@ -176,7 +176,7 @@ stakeholders in your company.  For this reason, make sure to couch the
 conversation in terms of risk avoidance and long-term business objectives, which
 honestly should be your goal, too.
 
-### A Call to Action
+## A Call to Action
 
 Let's end with a challenge, shall we?  Commit to one—just one—of these four
 practices for the next two weeks.  Then let's hear some feedback about how you

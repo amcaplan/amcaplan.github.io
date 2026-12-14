@@ -15,7 +15,7 @@ software, blogging regularly is difficult when there's no pressure to ship.
 It certainly got me to release more material than has been my recent practice,
 but it's worth analyzing the process, the outcomes, and the cost.
 
-### The Creative Process
+## The Creative Process
 
 My usual blogging workflow (if such a thing can exist) looks something like
 this:
@@ -66,7 +66,7 @@ In truth, the artificial time pressure made room for a workflow more suited to
 how I naturally write.  I'm not in a place to judge the end product, of course.
 I leave that as an exercise for you, dear reader.
 
-### Outcomes
+## Outcomes
 
 I can't say whether or not my (small) audience did or didn't enjoy my posts.  I
 can, however, comment on their more objective elements.
@@ -116,7 +116,7 @@ It's not an easy lesson to learn, but maybe it was more valuable to me to have
 my blog ignored than it would have been to have people reading and talking about
 it.
 
-### The Cost
+## The Cost
 
 Wowee.  It's been a long week.
 
@@ -133,7 +133,7 @@ that wasn't too significant.
 The real time sink was the writing process itself.  Writing and editing posts
 could easily take 3-4 hours apiece, more if I needed to add some custom
 JavaScript (as I did for the censoring functionality
-[here](/2016/12/28/this-is-your-brain-on-ruby/) to make blog readers, and
+[here](/writing/this-is-your-brain-on-ruby/) to make blog readers, and
 myself, more comfortable).  Those 3-4 hours needed to be highly focused, and I
 would walk away feeling drained and needing a break.
 
@@ -163,7 +163,7 @@ If I do something like this again, I realize I can't push myself this hard.
 It's just not worth it.  Releasing a post a day could be fun in the future, but
 I'd want to have all, or nearly all, the posts ready well in advance.
 
-### Concluding the Conclusion
+## Concluding the Conclusion
 
 In the final calculus, I think it was a worthwhile experiment.  I paid a heavy
 price in terms of stress, but it helped me to think of blogging as part of what
