@@ -49,12 +49,18 @@ Unfortunately, the intro messages turned out pretty weak, and I've found that th
 
 Grok Bot is where I talk things through. Antigravity is where the code actually gets written.
 
-Antigravity is Google's agentic coding environment, and it came bundled with AI Pro. Two things made it my default:
+Antigravity is Google's agentic coding environment, and it came bundled with AI Pro. You set up projects, connect code repositories to them, and then chat with the coding agent inside each one. It can open a browser right in the interface and drive it, so I can inspect the output, and so can the agent itself. It runs either on my own machine, which I can control remotely, or in the cloud, which is where I usually work when I'm using Antigravity directly.
+
+Two things made it my default:
 
 1. The limits. Model usage caps are generous enough that I almost never think about them, and after years of not thinking about tokens at Shopify, that turned out to matter nearly as much as the benchmarks. I can hand the agent a meaty task, let it chew, and not do mental arithmetic about what it's costing me.
 2. LLM quality. Gemini's models have caught up to the competing frontier labs, big time. Gemini used to be the one I'd try mostly because it was there. (The old Google search habit dies hard!) Recently, though, the models are surprisingly good, and I've come to feel comfortable relying on Neon for thorough code understanding and fixes, not just building an unstable, flashy prototype.
 
+It's not all smooth, though. I want a coding assistant, and Antigravity is more of a project manager that runs coding assistants under the hood. It's very capable, but it can feel a bit bloated and clunky, especially next to the snappy terminal interfaces I'm used to, like Claude Code. Luckily, it also has a CLI, so when I want something closer to that experience, I can drop down to it.
+
 Most of what I built in my first couple of weeks came out of Antigravity. One recent example has to do with a [Mindfulness-Based Stress Reduction (MBSR)](https://en.wikipedia.org/wiki/Mindfulness-based_stress_reduction) course I've been taking. Since the course involves a significant amount of journaling, I figured it would be nice to have a small personal app for organizing my notes. Unfortunately I couldn't use Antigravity to scrape the course site for questions, as passing auth secrets to an agent can be quite complex. Instead, I set up one of my Grok Bot agents with that task, helped it to sign in, and then brought the scraped questions back to Antigravity. Once it had full context, Antigravity designed a beautiful, easy-to-use interface. Every entry opens with a few prompts to get me started, so instead of staring down writer's block, I'm reflecting upon the emotional journey I'm experiencing through the course materials.
+
+Lately, my kids have been designing games by talking them through with one of my Grok Bot agents. The bot writes up a folder of specs, and I hand it straight to a remote Antigravity session to build. It's worked great.
 
 ## Cursor, benched
 
@@ -106,7 +112,7 @@ At list prices, the two subscriptions doing the heavy lifting would run about $5
 
 **Grok Bot: A for integrations and ease of use, C+ for intelligence.** The interface is super polished and an absolute pleasure to use. But the brains behind it feel like last year's flagship phone: great for its time, and noticeably underpowered by today's standards. I can't see which model is actually doing the work, and I can't upgrade to a better one. As a power user, that hurts.
 
-**Google AI Pro: A-.** This one is genuinely stunning me with how much it unlocks. Antigravity isn't the most pleasant interface, and I've had to build a bunch of infrastructure around it to make it fit my needs. But the raw power is there, my setup can improve itself, and I've barely felt the model limits. That's huge.
+**Google AI Pro: A-.** This one is genuinely stunning me with how much it unlocks. Antigravity can feel clunky next to a snappy terminal interface, but the raw power is there, my setup can improve itself, and I've barely felt the model limits. That's huge.
 
 **OpenQuick: B+.** It isn't quite as good as Quick, but that's understandable; at Shopify, Quick had a whole company's worth of systems to plug into. For a family, it's plenty.
 
