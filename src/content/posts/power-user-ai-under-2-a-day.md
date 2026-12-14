@@ -30,8 +30,8 @@ A while back, someone at Shopify had mentioned [Lenny's Newsletter](https://www.
 
 Two of those subscriptions covered most of what I needed:
 
-* Google AI Pro, which includes Antigravity, a small monthly Google Cloud budget, and generous access to Gemini models. The timing of this was really good, as the Gemini 4 class (especially Neon) has been getting [rave reviews](https://x.com/daniel_mac8/status/2128918317372957024). And [deservedly so](https://www.reddit.com/r/GeminiAI/comments/1ybf85v/is_gemini_4_that_much_better_or_just_hype/).
-* The X Subscription: Premium, which comes with Cursor[^cursor] and Grok Bot.
+* Google AI Pro, which includes [Antigravity](https://antigravity.google/), a small monthly Google Cloud budget, and generous access to [Gemini models](https://deepmind.google/models/gemini/). The timing of this was really good, as the Gemini 4 class (especially Neon) has been getting [rave reviews](https://x.com/daniel_mac8/status/2128918317372957024). And [deservedly so](https://www.reddit.com/r/GeminiAI/comments/1ybf85v/is_gemini_4_that_much_better_or_just_hype/).
+* The X Subscription: Premium, which comes with [Cursor](https://cursor.com/)[^cursor] and [Grok Bot](https://grok.com/bot).
 
 At retail, those two alone run about $500 a year, so the $400 bundle paid for itself before I'd touched the rest, and it's a fraction of the $200/month (i.e. $2,400 annual) baseline I had in mind. And I've barely scratched the surface; I'm still itching to try out included codes for ElevenLabs, Gamma, Higgsfield, n8n, OpenRouter, and so much more.
 
@@ -47,30 +47,34 @@ Unfortunately, the intro messages turned out pretty weak, and I've found that th
 
 ## Lifting off with Antigravity
 
-Grok Bot is where I talk things through. Antigravity is where the code actually gets written.
+Grok Bot is where I talk things through and automate manual tasks. Antigravity is where the code actually gets written.
 
-Antigravity is Google's agentic coding environment, and it came bundled with AI Pro. You set up projects, connect code repositories to them, and then chat with the coding agent inside each one. It can open a browser right in the interface and drive it, so I can inspect the output, and so can the agent itself. It runs either on my own machine, which I can control remotely, or in the cloud, which is where I usually work when I'm using Antigravity directly.
+Antigravity is Google's agentic coding environment, and it came bundled with AI Pro. You set up projects connected to code repositories, and then chat with the coding agent inside each project. It can open a browser right in the interface and drive it, so I can inspect the output, as can the agent itself. It runs either on my own machine (which I can drive from anywhere via [Remote Control](https://antigravity.google/docs/remote-control/)), or in a [fully featured cloud environment](https://antigravity.google/docs/remote-agents/) (which is usually my preference).
 
 Two things made it my default:
 
 1. The limits. Model usage caps are generous enough that I almost never think about them, and after years of not thinking about tokens at Shopify, that turned out to matter nearly as much as the benchmarks. I can hand the agent a meaty task, let it chew, and not do mental arithmetic about what it's costing me.
 2. LLM quality. Gemini's models have caught up to the competing frontier labs, big time. Gemini used to be the one I'd try mostly because it was there. (The old Google search habit dies hard!) Recently, though, the models are surprisingly good, and I've come to feel comfortable relying on Neon for thorough code understanding and fixes, not just building an unstable, flashy prototype.
 
-It's not all smooth, though. I want a coding assistant, and Antigravity is more of a project manager that runs coding assistants under the hood. It's very capable, but it can feel a bit bloated and clunky, especially next to the snappy terminal interfaces I'm used to, like Claude Code. Luckily, it also has a CLI, so when I want something closer to that experience, I can drop down to it.
+It's not all smooth, though. I want a coding assistant, and Antigravity often feels like more of a project manager that runs coding assistants under the hood. It's very capable, but it can feel a bit bloated and clunky, especially next to the snappy terminal interfaces I'm used to, like [Claude Code](https://claude.com/product/claude-code). Luckily, it also has a [CLI](https://antigravity.google/docs/cli/), so when I want something quicker and closer to the metal, I can drop down to that level. The downside is that I lose the built-in browser environment, and those conversations don't show up in the GUI app's conversation history.
 
 Most of what I built in my first couple of weeks came out of Antigravity. One recent example has to do with a [Mindfulness-Based Stress Reduction (MBSR)](https://en.wikipedia.org/wiki/Mindfulness-based_stress_reduction) course I've been taking. Since the course involves a significant amount of journaling, I figured it would be nice to have a small personal app for organizing my notes. Unfortunately I couldn't use Antigravity to scrape the course site for questions, as passing auth secrets to an agent can be quite complex. Instead, I set up one of my Grok Bot agents with that task, helped it to sign in, and then brought the scraped questions back to Antigravity. Once it had full context, Antigravity designed a beautiful, easy-to-use interface. Every entry opens with a few prompts to get me started, so instead of staring down writer's block, I'm reflecting upon the emotional journey I'm experiencing through the course materials.
 
-Lately, my kids have been designing games by talking them through with one of my Grok Bot agents. The bot writes up a folder of specs, and I hand it straight to a remote Antigravity session to build. It's worked great.
+Another example: I wanted to teach my kids to communicate more clearly. I realized that haggling with AI is actually a great way to learn that sort of precision in communication! So I decided I'd have my kids design games by talking through their ideas with an LLM.
+
+I've done this by setting up a conversation with a dedicated Grok Bot agent. The bot interviews the kid, then assembles a folder of specs and supporting assets. At that point, I hand it straight to a remote Antigravity session to build. In every case, the time from Antigravity prompt to full working game has been under half an hour. Not too shabby, and my kids have been thrilled with the results! We've made a bubble blaster game, a merge game, and a Sudoku tutor, all ad-free, of course!
 
 ## Cursor, benched
 
-Cursor came bundled with my X subscription, and I wanted to give it a fair shot. Like many developers, I've used Cursor in the past, but after its first year of popularity it seemed to fade into the background as an AI tool that just never caught up to the likes of Claude Code. Still, I had access, so I felt it appropriate to try again.
+Cursor, the agentic coding environment from SpaceX-owned [Anysphere](https://anysphere.inc/), came bundled with my X subscription, and I wanted to give it a fair shot. Like many developers, I've used Cursor in the past, but after its first year of popularity it seemed to fade into the background as an AI tool that just never caught up to the likes of Claude Code. Still, I had access, so I felt it appropriate to try again.
 
-What interested me most initially was Cursor's Slack integration. After years of sending ideas to River from Slack, the chance to hand a task to a cloud-based coding agent with a quick Slack message felt familiar. Cursor also has an official app for cloud agents, but Slack was the interface my reflexes were already trained on.
+What interested me most initially was [Cursor's Slack integration](https://cursor.com/docs/integrations/slack). After years of sending ideas to River from Slack, the chance to hand a task to a cloud-based coding agent with a quick Slack message felt familiar. Cursor also has an [official app for cloud agents](https://cursor.com/docs/cloud-agent), but Slack was the interface my reflexes were already trained on.
 
 After a quick and painless setup process, I decided to play around with the tool to test its capability. I gave it a single prompt asking for a faithful implementation of Pac-Man. I actually got back a working game, with the original maze, differentiated ghost behavior, waka-waka sound effects, and anything else you could think of. I was honestly impressed at how well it worked with very little prompting.
 
 The problem was the meter. That one prompt ate a startling share of my allotted tokens, exceeding 20% of my weekly allowed usage in under half an hour. And this is the same limit drawn upon by Grok Bot, which I lean on all day. Every Cursor session was devouring my assistant's budget. Meanwhile, I could get so much more done with Antigravity for the same money. So at this point, Cursor mostly sits on the bench. It's nice to have a different set of models in my back pocket for a second opinion on occasion, but it's not going to be my daily driver.
+
+That said, Cursor does have one important role to play in my stack: When a Grok Bot task requires coding work, Grok Bot hands it off to a Cursor cloud session as a more specialized harness. I actually appreciate this as a good way to keep Grok Bot a generalist... with a tech-savvy buddy it can rope in when required.
 
 ## A place for every thing, and every thing in its place
 
@@ -81,7 +85,7 @@ Agents are great at making things. But the magic of Quick at Shopify was that as
 3. `oquick deploy` deploys to your OpenQuick setup. The site is instantly available at a canonical `/path` or `subdomain.yourcustomdomain.com`.
 4. In dev or once it's live, every site gets a database, live updates, file uploads, and more with no additional setup required.
 
-I bought a cheap domain for $5 a year, and my agent walked me through configuring the setup so each site would get its own subdomain. This also made it easier to have Cloudflare enforce authentication, so only my family members and myself can access my sites.
+I bought a cheap domain for $5 a year, and my agent walked me through configuring the setup so each site would get its own subdomain. This also made it easier to have [Cloudflare enforce authentication](https://www.cloudflare.com/zero-trust/products/access/), so only my family members and myself can access my sites.
 
 OpenQuick doesn't natively integrate a source control system, and I wanted one. So I set up a directory for OpenQuick sites in my personal life monorepo, where each subdirectory is an OpenQuick site. Push changes to main, an action scans for changes to the sites, and moments later the site is live at its own subdomain. 
 
@@ -116,7 +120,7 @@ At list prices, the two subscriptions doing the heavy lifting would run about $5
 
 **OpenQuick: B+.** It isn't quite as good as Quick, but that's understandable; at Shopify, Quick had a whole company's worth of systems to plug into. For a family, it's plenty.
 
-**Cursor: C.** It's bundled alongside Grok Bot, and it can do a lot. But it eats through the shared usage so fast that it just isn't that helpful.
+**Cursor: C.** It's bundled alongside Grok Bot, and it can do a lot. But it eats through the shared usage so fast that it just isn't that helpful outside very specialized circumstances.
 
 One thing I didn't get: model diversity. I'm all-in on Google at the moment, which is exactly the monoculture I said I wanted to avoid, and the bit of Anthropic access in Antigravity or Cursor just runs out too fast. With Gemini this good, though, I'm not suffering yet.
 
