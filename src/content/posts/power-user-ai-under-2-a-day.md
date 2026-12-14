@@ -1,7 +1,7 @@
 ---
 title: "A Power User AI Setup for Under $2 a Day (Late 2026)"
 date: "2026-12-07T22:00:00+02:00"
-description: "After my role at Shopify was eliminated, I set out to rebuild a power user's AI setup at home without paying power user prices. Here's what I used, what it cost, and how I'd grade each piece of the stack."
+description: "A funemployed AI enthusiast attempts to build his dream setup without breaking the bank."
 tags: ["ai","tools","productivity"]
 featured: true
 coverImage: "/images/posts/power-user-ai-under-2-a-day.jpg"
