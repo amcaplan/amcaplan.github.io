@@ -113,5 +113,15 @@ const fullOgImage = new URL(ogImage, siteConfig.url).href;
         });
       })();
     </script>
+    {
+      import.meta.env.PROD && siteConfig.analytics.goatcounterEndpoint && (
+        <script
+          is:inline
+          data-goatcounter={siteConfig.analytics.goatcounterEndpoint}
+          async
+          src="https://gc.zgo.at/count.js"
+        ></script>
+      )
+    }
   </body>
 </html>
