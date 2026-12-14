@@ -59,6 +59,29 @@
   font-family: 'Iowan Old Style', 'New York', 'Charter', Georgia, serif;
 }
 
+/* Front-matter description, set as a dek under the title on posts and talks. */
+.dek {
+  margin-top: 0.85rem;
+  margin-bottom: 0;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border);
+  font-family: 'Iowan Old Style', 'New York', 'Charter', Georgia, serif;
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  .dek {
+    margin-top: 1rem;
+    padding-bottom: 1.35rem;
+    font-size: 1.3125rem;
+    line-height: 1.45;
+  }
+}
+
 .font-mono-code {
   font-family: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
