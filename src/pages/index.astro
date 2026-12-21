@@ -10,10 +10,10 @@ const allPosts = (await getCollection('posts')).sort(
 );
 
 const featuredOrder = [
+  'arrivederci-river-hello-hallel',
   'power-user-ai-under-2-a-day',
   'babys-first-keynote',
   'make-it-easy-to-do-the-right-thing',
-  'the-3-keys-to-software-quality',
 ];
 const featuredPosts = featuredOrder
   .map((id) => allPosts.find((p) => p.id === id))
