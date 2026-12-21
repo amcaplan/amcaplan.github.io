@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ImageLightbox from '../../components/ImageLightbox.astro';
 import { siteConfig } from '../../config/site';
 
 export async function getStaticPaths() {
@@ -86,7 +87,7 @@ const blogPostingJsonLd: Record<string, unknown> = {
       )}
     </header>
 
-    <div class="prose prose-warm max-w-none">
+    <div class="prose prose-warm max-w-none" data-lightbox-scope>
       <Content />
     </div>
 
@@ -111,4 +112,5 @@ const blogPostingJsonLd: Record<string, unknown> = {
       </nav>
     )}
   </article>
+  <ImageLightbox />
 </BaseLayout>
