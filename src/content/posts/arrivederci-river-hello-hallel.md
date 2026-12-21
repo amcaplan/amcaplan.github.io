@@ -1,7 +1,7 @@
 ---
 title: "Arrivederci River, Hello Hallel!"
 date: "2026-12-21T12:00:00+02:00"
-description: "Building my own Slack-based AI agent on a 1 GB VM—from hallucinated deploys to 75 PRs in three weeks."
+description: "Building a Slack-based AI agent on a VM with 1GB RAM—from hallucinated task completion to 75 PRs in 3 weeks."
 tags: ["ai","agents","automation","slack","side-projects"]
 featured: true
 coverImage: "/images/posts/arrivederci-river-hello-hallel.jpg"
