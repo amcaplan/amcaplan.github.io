@@ -1,0 +1,608 @@
+---
+// Zero-dependency editorial lightbox modal for blog post body images.
+// Discovers images inside [data-lightbox-scope] and handles:
+// - Click, tap, and keyboard activation (Enter / Space)
+// - Full-resolution linked-image targets (e.g. thumbnail <a> to larger image)
+// - Fit-to-viewport expansion + click/tap zoom with drag-to-pan / touch scroll
+// - Multi-image prev/next navigation, caption display, and focus restoration
+---
+
+<div
+  id="image-lightbox-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Expanded image view"
+  tabindex="-1"
+  data-has-caption="false"
+  class="fixed inset-0 z-50 hidden flex-col outline-none"
+  style="background-color: rgba(18, 15, 13, 0.88); backdrop-filter: blur(6px);"
+>
+  <div class="flex items-center justify-between gap-3 px-3 sm:px-5 py-3 shrink-0">
+    <span
+      id="image-lightbox-counter"
+      class="hidden font-mono-code text-xs px-2.5 py-1 rounded-full"
+      style="background-color: rgba(255, 253, 249, 0.1); color: #FAF8F4; border: 1px solid rgba(255, 253, 249, 0.14);"
+    ></span>
+
+    <div class="flex items-center gap-2 ml-auto">
+      <button
+        id="image-lightbox-zoom"
+        type="button"
+        aria-label="Zoom in"
+        aria-pressed="false"
+        title="Zoom in (+)"
+        class="min-w-9 h-9 px-2.5 rounded-xl border inline-flex items-center justify-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        style="background-color: rgba(28, 25, 23, 0.72); border-color: rgba(255, 253, 249, 0.16); color: #FAF8F4;"
+      >
+        <svg
+          id="image-lightbox-zoom-in-icon"
+          class="w-4 h-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.35-4.35M11 8v6M8 11h6"></path>
+        </svg>
+        <svg
+          id="image-lightbox-zoom-out-icon"
+          class="w-4 h-4 hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M21 21l-4.35-4.35M8 11h6"></path>
+        </svg>
+        <span id="image-lightbox-zoom-label" class="hidden sm:inline text-xs font-medium">Zoom</span>
+      </button>
+
+      <a
+        id="image-lightbox-open"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open original image in new tab"
+        title="Open original image"
+        class="min-w-9 h-9 px-2.5 rounded-xl border inline-flex items-center justify-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        style="background-color: rgba(28, 25, 23, 0.72); border-color: rgba(255, 253, 249, 0.16); color: #FAF8F4;"
+      >
+        <svg
+          class="w-4 h-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M14 4h6v6M20 4L10 14"></path>
+          <path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path>
+        </svg>
+      </a>
+
+      <button
+        id="image-lightbox-close"
+        type="button"
+        aria-label="Close expanded image"
+        title="Close (Esc)"
+        class="min-w-9 h-9 px-2.5 rounded-xl border inline-flex items-center justify-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        style="background-color: rgba(28, 25, 23, 0.72); border-color: rgba(255, 253, 249, 0.16); color: #FAF8F4;"
+      >
+        <svg
+          class="w-4 h-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6l-12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="relative flex-1 min-h-0 w-full">
+    <button
+      id="image-lightbox-prev"
+      type="button"
+      aria-label="Previous image"
+      title="Previous image (←)"
+      class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border items-center justify-center cursor-pointer transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+      style="background-color: rgba(28, 25, 23, 0.72); border-color: rgba(255, 253, 249, 0.16); color: #FAF8F4;"
+    >
+      <svg
+        class="w-5 h-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+
+    <button
+      id="image-lightbox-next"
+      type="button"
+      aria-label="Next image"
+      title="Next image (→)"
+      class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full border items-center justify-center cursor-pointer transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+      style="background-color: rgba(28, 25, 23, 0.72); border-color: rgba(255, 253, 249, 0.16); color: #FAF8F4;"
+    >
+      <svg
+        class="w-5 h-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
+    </button>
+
+    <div
+      id="image-lightbox-loader"
+      aria-hidden="true"
+      class="hidden absolute inset-0 z-10 items-center justify-center pointer-events-none"
+    >
+      <span
+        class="w-7 h-7 rounded-full border-2 border-[#FAF8F4]/75 border-t-transparent animate-spin motion-reduce:animate-none"
+      ></span>
+    </div>
+
+    <div
+      id="image-lightbox-stage"
+      class="w-full h-full overflow-auto flex"
+      style="overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom;"
+    >
+      <div id="image-lightbox-frame" class="m-auto shrink-0 p-3 sm:p-6">
+        <img
+          id="image-lightbox-img"
+          alt=""
+          draggable="false"
+          class="block rounded-md shadow-2xl select-none transition-opacity duration-150 lightbox-img-fit"
+          style="background-color: #FFFDF9;"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div id="image-lightbox-caption-bar" class="hidden shrink-0 px-4 pb-4 pt-1 justify-center">
+    <p
+      id="image-lightbox-caption"
+      class="max-w-2xl text-center text-xs sm:text-sm leading-relaxed px-3.5 py-1.5 rounded-xl"
+      style="color: #FAF8F4; background-color: rgba(28, 25, 23, 0.72); border: 1px solid rgba(255, 253, 249, 0.12);"
+    ></p>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('image-lightbox-modal');
+    const counterEl = document.getElementById('image-lightbox-counter');
+    const zoomBtn = document.getElementById('image-lightbox-zoom');
+    const zoomInIcon = document.getElementById('image-lightbox-zoom-in-icon');
+    const zoomOutIcon = document.getElementById('image-lightbox-zoom-out-icon');
+    const zoomLabel = document.getElementById('image-lightbox-zoom-label');
+    const openLink = document.getElementById('image-lightbox-open');
+    const closeBtn = document.getElementById('image-lightbox-close');
+    const prevBtn = document.getElementById('image-lightbox-prev');
+    const nextBtn = document.getElementById('image-lightbox-next');
+    const loader = document.getElementById('image-lightbox-loader');
+    const stage = document.getElementById('image-lightbox-stage');
+    const frame = document.getElementById('image-lightbox-frame');
+    const modalImg = document.getElementById('image-lightbox-img');
+    const captionBar = document.getElementById('image-lightbox-caption-bar');
+    const captionEl = document.getElementById('image-lightbox-caption');
+
+    if (!modal || !stage || !frame || !modalImg) return;
+
+    function isImageLink(anchor) {
+      if ((anchor.textContent || '').trim() !== '') return false;
+      const href = anchor.getAttribute('href');
+      if (!href) return false;
+      try {
+        const url = new URL(href, window.location.href);
+        return /\.(png|jpe?g|gif|webp|avif|svg)$/i.test(url.pathname);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function getCaption(img) {
+      const figure = img.closest('figure');
+      const figcaption = figure ? figure.querySelector('figcaption') : null;
+      if (figcaption && figcaption.textContent && figcaption.textContent.trim()) {
+        return figcaption.textContent.trim();
+      }
+      const title = img.getAttribute('title');
+      if (title && title.trim()) return title.trim();
+      const alt = img.getAttribute('alt');
+      if (alt && alt.trim()) return alt.trim();
+      return '';
+    }
+
+    const items = [];
+    const candidateImages = document.querySelectorAll('[data-lightbox-scope] img');
+
+    candidateImages.forEach(function (img) {
+      if (img.hasAttribute('data-no-lightbox') || img.closest('[data-no-lightbox]')) {
+        return;
+      }
+      const anchor = img.closest('a[href]');
+      if (anchor && !isImageLink(anchor)) {
+        return;
+      }
+
+      const alt = (img.getAttribute('alt') || '').trim();
+      const caption = getCaption(img);
+      const idx = items.length;
+      items.push({
+        img: img,
+        anchor: anchor,
+        triggerEl: anchor || img,
+        caption: caption,
+        alt: alt,
+      });
+
+      img.setAttribute('data-lightbox-trigger', '');
+
+      if (anchor) {
+        anchor.setAttribute('data-lightbox-link', '');
+        anchor.setAttribute('aria-haspopup', 'dialog');
+        anchor.addEventListener('click', function (e) {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+            return;
+          }
+          e.preventDefault();
+          openAt(idx, anchor);
+        });
+      } else {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-haspopup', 'dialog');
+        img.setAttribute('aria-label', alt ? 'Expand image: ' + alt : 'Expand image');
+        img.addEventListener('click', function () {
+          openAt(idx, img);
+        });
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openAt(idx, img);
+          }
+        });
+      }
+    });
+
+    if (items.length === 0) return;
+
+    let currentIndex = 0;
+    let isZoomed = false;
+    let lastTrigger = null;
+    let prevDocOverflow = '';
+    let loadToken = 0;
+    let isDraggingPointer = false;
+    let didDrag = false;
+    let dragPointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let startScrollLeft = 0;
+    let startScrollTop = 0;
+
+    function isOpen() {
+      return !modal.classList.contains('hidden');
+    }
+
+    function hideLoader() {
+      if (!loader) return;
+      loader.classList.add('hidden');
+      loader.classList.remove('flex');
+    }
+
+    function showLoader() {
+      if (!loader) return;
+      loader.classList.remove('hidden');
+      loader.classList.add('flex');
+    }
+
+    function setZoomed(nextZoomed, clickEvent) {
+      const hasMultiple = items.length > 1;
+      if (!nextZoomed) {
+        isZoomed = false;
+        isDraggingPointer = false;
+        didDrag = false;
+        modalImg.classList.add('lightbox-img-fit');
+        modalImg.classList.remove('lightbox-img-zoomed', 'is-dragging');
+        modalImg.style.width = '';
+        stage.scrollLeft = 0;
+        stage.scrollTop = 0;
+        if (zoomBtn) {
+          zoomBtn.setAttribute('aria-pressed', 'false');
+          zoomBtn.setAttribute('aria-label', 'Zoom in');
+          zoomBtn.setAttribute('title', 'Zoom in (+)');
+        }
+        if (zoomInIcon) zoomInIcon.classList.remove('hidden');
+        if (zoomOutIcon) zoomOutIcon.classList.add('hidden');
+        if (zoomLabel) zoomLabel.textContent = 'Zoom';
+        if (hasMultiple) {
+          if (prevBtn) prevBtn.classList.remove('opacity-0', 'pointer-events-none');
+          if (nextBtn) nextBtn.classList.remove('opacity-0', 'pointer-events-none');
+        }
+        return;
+      }
+
+      const rect = modalImg.getBoundingClientRect();
+      let rx = 0.5;
+      let ry = 0.5;
+      if (clickEvent && typeof clickEvent.clientX === 'number' && rect.width > 0 && rect.height > 0) {
+        rx = Math.min(1, Math.max(0, (clickEvent.clientX - rect.left) / rect.width));
+        ry = Math.min(1, Math.max(0, (clickEvent.clientY - rect.top) / rect.height));
+      }
+
+      const naturalW = modalImg.naturalWidth || rect.width;
+      const targetWidth = Math.round(
+        Math.min(Math.max(naturalW * 2, rect.width * 2.5), Math.max(naturalW, rect.width * 1.85)),
+      );
+      const finalWidth = Math.max(targetWidth, Math.round(rect.width * 1.5));
+
+      isZoomed = true;
+      modalImg.classList.remove('lightbox-img-fit');
+      modalImg.classList.add('lightbox-img-zoomed');
+      modalImg.style.width = finalWidth + 'px';
+
+      if (zoomBtn) {
+        zoomBtn.setAttribute('aria-pressed', 'true');
+        zoomBtn.setAttribute('aria-label', 'Reset zoom');
+        zoomBtn.setAttribute('title', 'Fit to screen (0)');
+      }
+      if (zoomInIcon) zoomInIcon.classList.add('hidden');
+      if (zoomOutIcon) zoomOutIcon.classList.remove('hidden');
+      if (zoomLabel) zoomLabel.textContent = 'Fit';
+      if (prevBtn) prevBtn.classList.add('opacity-0', 'pointer-events-none');
+      if (nextBtn) nextBtn.classList.add('opacity-0', 'pointer-events-none');
+
+      const imgW = modalImg.offsetWidth;
+      const imgH = modalImg.offsetHeight;
+      stage.scrollLeft = Math.max(0, Math.round(rx * imgW - stage.clientWidth / 2));
+      stage.scrollTop = Math.max(0, Math.round(ry * imgH - stage.clientHeight / 2));
+    }
+
+    function showItem(index) {
+      currentIndex = ((index % items.length) + items.length) % items.length;
+      const item = items[currentIndex];
+      setZoomed(false);
+
+      const hasMultiple = items.length > 1;
+      if (counterEl) {
+        counterEl.textContent = currentIndex + 1 + ' / ' + items.length;
+        counterEl.classList.toggle('hidden', !hasMultiple);
+      }
+      if (prevBtn) {
+        prevBtn.classList.toggle('hidden', !hasMultiple);
+        prevBtn.classList.toggle('flex', hasMultiple);
+      }
+      if (nextBtn) {
+        nextBtn.classList.toggle('hidden', !hasMultiple);
+        nextBtn.classList.toggle('flex', hasMultiple);
+      }
+
+      if (captionBar && captionEl) {
+        if (item.caption) {
+          captionEl.textContent = item.caption;
+          captionBar.classList.remove('hidden');
+          captionBar.classList.add('flex');
+          modal.setAttribute('data-has-caption', 'true');
+          modal.setAttribute('aria-describedby', 'image-lightbox-caption');
+        } else {
+          captionEl.textContent = '';
+          captionBar.classList.add('hidden');
+          captionBar.classList.remove('flex');
+          modal.setAttribute('data-has-caption', 'false');
+          modal.removeAttribute('aria-describedby');
+        }
+      }
+
+      const fallbackSrc = item.img.currentSrc || item.img.src;
+      const fullSrc = item.anchor ? item.anchor.href : fallbackSrc;
+      if (openLink) openLink.href = fullSrc;
+      modalImg.alt = item.alt || item.caption || '';
+
+      const token = ++loadToken;
+      showLoader();
+      modalImg.classList.add('opacity-0');
+
+      function finishLoad() {
+        if (token !== loadToken) return;
+        hideLoader();
+        modalImg.classList.remove('opacity-0');
+      }
+
+      modalImg.onload = finishLoad;
+      modalImg.onerror = function () {
+        if (token !== loadToken) return;
+        if (modalImg.src !== fallbackSrc) {
+          if (openLink) openLink.href = fallbackSrc;
+          modalImg.src = fallbackSrc;
+        } else {
+          finishLoad();
+        }
+      };
+
+      modalImg.src = fullSrc;
+      if (modalImg.complete && modalImg.naturalWidth > 0) {
+        finishLoad();
+      }
+    }
+
+    function openAt(index, triggerEl) {
+      if (typeof window.closeMobileNavDrawer === 'function') {
+        window.closeMobileNavDrawer();
+      }
+      lastTrigger = triggerEl instanceof HTMLElement ? triggerEl : document.activeElement;
+      if (!isOpen()) {
+        prevDocOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = 'hidden';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.focus({ preventScroll: true });
+      showItem(index);
+    }
+
+    function closeModal() {
+      if (!isOpen()) return;
+      loadToken++;
+      setZoomed(false);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      hideLoader();
+      document.documentElement.style.overflow = prevDocOverflow;
+      if (lastTrigger && lastTrigger.isConnected && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    }
+
+    modalImg.addEventListener('pointerdown', function (e) {
+      if (!isZoomed || e.pointerType !== 'mouse' || e.button !== 0) return;
+      isDraggingPointer = true;
+      didDrag = false;
+      dragPointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      startScrollLeft = stage.scrollLeft;
+      startScrollTop = stage.scrollTop;
+      modalImg.classList.add('is-dragging');
+      try {
+        modalImg.setPointerCapture(e.pointerId);
+      } catch (_) {}
+    });
+
+    modalImg.addEventListener('pointermove', function (e) {
+      if (!isDraggingPointer || e.pointerId !== dragPointerId) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!didDrag && Math.hypot(dx, dy) > 5) {
+        didDrag = true;
+      }
+      if (didDrag) {
+        stage.scrollLeft = startScrollLeft - dx;
+        stage.scrollTop = startScrollTop - dy;
+      }
+    });
+
+    function endDrag(e) {
+      if (!isDraggingPointer) return;
+      if (dragPointerId !== null && (!e || e.pointerId === dragPointerId)) {
+        try {
+          if (modalImg.hasPointerCapture(dragPointerId)) {
+            modalImg.releasePointerCapture(dragPointerId);
+          }
+        } catch (_) {}
+      }
+      isDraggingPointer = false;
+      dragPointerId = null;
+      modalImg.classList.remove('is-dragging');
+    }
+
+    modalImg.addEventListener('pointerup', endDrag);
+    modalImg.addEventListener('pointercancel', endDrag);
+
+    modalImg.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (didDrag) {
+        didDrag = false;
+        return;
+      }
+      setZoomed(!isZoomed, e);
+    });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || e.target === stage || e.target === frame || e.target === captionBar) {
+        closeModal();
+      }
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (zoomBtn) {
+      zoomBtn.addEventListener('click', function () {
+        setZoomed(!isZoomed);
+      });
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        showItem(currentIndex - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        showItem(currentIndex + 1);
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key === 'ArrowLeft' && items.length > 1) {
+        e.preventDefault();
+        showItem(currentIndex - 1);
+        return;
+      }
+      if (e.key === 'ArrowRight' && items.length > 1) {
+        e.preventDefault();
+        showItem(currentIndex + 1);
+        return;
+      }
+      if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        if (!isZoomed) setZoomed(true);
+        return;
+      }
+      if (e.key === '-' || e.key === '0') {
+        e.preventDefault();
+        if (isZoomed) setZoomed(false);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = Array.prototype.slice
+          .call(modal.querySelectorAll('button, a[href]'))
+          .filter(function (el) {
+            return el.offsetParent !== null && !el.classList.contains('pointer-events-none');
+          });
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || document.activeElement === modal || !modal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  })();
+</script>
