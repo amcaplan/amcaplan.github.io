@@ -4,6 +4,7 @@ import { siteConfig } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SayHiModal from '../components/SayHiModal.astro';
+import CalEmbed from '../components/CalEmbed.astro';
 
 interface Props {
   title?: string;
@@ -86,6 +87,7 @@ const fullOgImage = new URL(ogImage, siteConfig.url).href;
     </main>
     <Footer />
     <SayHiModal />
+    <CalEmbed />
 
     <script is:inline>
       (function () {
