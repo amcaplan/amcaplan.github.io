@@ -36,14 +36,14 @@ import { personJsonLd, siteConfig } from '../config/site';
         Ways to connect
       </h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <a
           href={siteConfig.booking.consultation.url}
           target="_blank"
           rel="noopener noreferrer"
           data-track-event={siteConfig.booking.consultation.eventPath}
           data-track-title="Book: Free consultation"
-          class="sleek-card rounded-2xl p-5 flex flex-col justify-between gap-4 group"
+          class="sleek-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 group"
           style="border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background-color: color-mix(in srgb, var(--accent-soft) 55%, var(--surface-card));"
         >
           <div class="space-y-2.5">
@@ -85,7 +85,7 @@ import { personJsonLd, siteConfig } from '../config/site';
           rel="noopener noreferrer"
           data-track-event={siteConfig.booking.coffee.eventPath}
           data-track-title="Book: Coffee chat"
-          class="sleek-card rounded-2xl p-5 flex flex-col justify-between gap-4 group"
+          class="sleek-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 group"
         >
           <div class="space-y-2.5">
             <div class="flex items-center gap-2.5">
@@ -119,6 +119,41 @@ import { personJsonLd, siteConfig } from '../config/site';
             Book a coffee chat ↗
           </span>
         </a>
+
+        <button
+          type="button"
+          data-open-say-hi="message"
+          class="sleek-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-left cursor-pointer group"
+        >
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center border"
+                style="background-color: var(--surface); border-color: var(--border); color: var(--muted);"
+                aria-hidden="true"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="M22 6l-10 7L2 6"></path>
+                </svg>
+              </span>
+              <span class="font-mono-code text-[11px]" style="color: var(--subtle);">
+                Email
+              </span>
+            </div>
+            <div>
+              <h3 class="font-serif-display text-lg font-normal" style="color: var(--ink);">
+                Send a note
+              </h3>
+              <p class="mt-1 text-xs sm:text-sm leading-relaxed" style="color: var(--muted);">
+                Speaking inquiries, feedback on a post, or a quick question.
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-medium transition-colors group-hover:text-[var(--accent)] group-hover:underline" style="color: var(--ink);">
+            Write a message →
+          </span>
+        </button>
       </div>
     </section>
 
@@ -137,14 +172,6 @@ import { personJsonLd, siteConfig } from '../config/site';
       >
         Browse conference talks →
       </a>
-      <button
-        type="button"
-        data-open-say-hi="message"
-        class="sleek-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer"
-        style="background-color: var(--accent); color: var(--accent-ink);"
-      >
-        Send a note
-      </button>
     </div>
   </section>
 </BaseLayout>
