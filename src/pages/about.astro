@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { personJsonLd } from '../config/site';
+import { personJsonLd, siteConfig } from '../config/site';
 ---
 
 <BaseLayout title="About" description="About Ariel Caplan — writing, speaking, and making work with AI more playful, human, and empowering." jsonLd={personJsonLd}>
@@ -31,7 +31,133 @@ import { personJsonLd } from '../config/site';
       </p>
     </div>
 
-    <div class="pt-4 flex flex-wrap items-center gap-3">
+    <section class="pt-8 border-t space-y-4" style="border-color: var(--border);">
+      <h2 class="font-serif-display text-xl sm:text-2xl font-normal" style="color: var(--ink);">
+        Ways to connect
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a
+          href={siteConfig.booking.consultation.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-event={siteConfig.booking.consultation.eventPath}
+          data-track-title="Book: Free consultation"
+          class="sleek-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 group"
+          style="border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background-color: color-mix(in srgb, var(--accent-soft) 55%, var(--surface-card));"
+        >
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center"
+                style="background-color: var(--accent-soft); color: var(--accent);"
+                aria-hidden="true"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <path d="M12 14v4M10 16h4"></path>
+                </svg>
+              </span>
+              <span class="font-mono-code text-[11px]" style="color: var(--subtle);">
+                {siteConfig.booking.consultation.duration} · {siteConfig.booking.consultation.location}
+              </span>
+            </div>
+            <div>
+              <h3 class="font-serif-display text-lg font-normal" style="color: var(--ink);">
+                {siteConfig.booking.consultation.title}
+              </h3>
+              <p class="mt-1 text-xs sm:text-sm leading-relaxed" style="color: var(--muted);">
+                {siteConfig.booking.consultation.description}
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-medium group-hover:underline" style="color: var(--accent);">
+            Book a consultation ↗
+          </span>
+        </a>
+
+        <a
+          href={siteConfig.booking.coffee.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-event={siteConfig.booking.coffee.eventPath}
+          data-track-title="Book: Coffee chat"
+          class="sleek-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 group"
+        >
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center"
+                style="background-color: var(--amber-soft); color: var(--amber);"
+                aria-hidden="true"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                  <line x1="6" y1="1" x2="6" y2="4"></line>
+                  <line x1="10" y1="1" x2="10" y2="4"></line>
+                  <line x1="14" y1="1" x2="14" y2="4"></line>
+                </svg>
+              </span>
+              <span class="font-mono-code text-[11px]" style="color: var(--subtle);">
+                {siteConfig.booking.coffee.duration} · {siteConfig.booking.coffee.location}
+              </span>
+            </div>
+            <div>
+              <h3 class="font-serif-display text-lg font-normal" style="color: var(--ink);">
+                {siteConfig.booking.coffee.title}
+              </h3>
+              <p class="mt-1 text-xs sm:text-sm leading-relaxed" style="color: var(--muted);">
+                {siteConfig.booking.coffee.description}
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-medium transition-colors group-hover:text-[var(--accent)] group-hover:underline" style="color: var(--ink);">
+            Book a coffee chat ↗
+          </span>
+        </a>
+
+        <button
+          type="button"
+          data-open-say-hi="message"
+          class="sleek-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-left cursor-pointer group"
+        >
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-8 h-8 rounded-lg shrink-0 flex items-center justify-center border"
+                style="background-color: var(--surface); border-color: var(--border); color: var(--muted);"
+                aria-hidden="true"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="M22 6l-10 7L2 6"></path>
+                </svg>
+              </span>
+              <span class="font-mono-code text-[11px]" style="color: var(--subtle);">
+                Email
+              </span>
+            </div>
+            <div>
+              <h3 class="font-serif-display text-lg font-normal" style="color: var(--ink);">
+                Send a note
+              </h3>
+              <p class="mt-1 text-xs sm:text-sm leading-relaxed" style="color: var(--muted);">
+                Speaking inquiries, feedback on a post, or a quick question.
+              </p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-medium transition-colors group-hover:text-[var(--accent)] group-hover:underline" style="color: var(--ink);">
+            Write a message →
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <div class="pt-2 flex flex-wrap items-center gap-3">
       <a
         href="/writing/"
         class="sleek-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border"
@@ -46,14 +172,6 @@ import { personJsonLd } from '../config/site';
       >
         Browse conference talks →
       </a>
-      <button
-        type="button"
-        data-open-say-hi
-        class="sleek-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer"
-        style="background-color: var(--accent); color: var(--accent-ink);"
-      >
-        Send a note
-      </button>
     </div>
   </section>
 </BaseLayout>

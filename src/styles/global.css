@@ -107,6 +107,37 @@
   opacity: 0.94;
 }
 
+.contact-option-card,
+.contact-option-card-featured {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-option-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.contact-option-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.contact-option-card-featured {
+  background-color: color-mix(in srgb, var(--accent-soft) 70%, var(--surface-card));
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+}
+
+.contact-option-card-featured:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.contact-option-card:focus-visible,
+.contact-option-card-featured:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .thumb-zoom {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -306,6 +337,8 @@
   }
   .sleek-card,
   .sleek-btn,
+  .contact-option-card,
+  .contact-option-card-featured,
   .thumb-zoom,
   [data-lightbox-scope] img[data-lightbox-trigger],
   #image-lightbox-img {
