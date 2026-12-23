@@ -38,9 +38,22 @@ const topicChips = [
     style="background-color: var(--surface-card); border-color: var(--border); color: var(--ink);"
   >
     <div class="flex items-center justify-between px-6 py-4 border-b" style="border-color: var(--border); background-color: var(--surface);">
-      <h3 id="say-hi-title" class="font-serif-display text-xl font-normal" style="color: var(--ink);">
-        Get in touch
-      </h3>
+      <div class="flex items-center gap-1.5 min-w-0">
+        <button
+          id="say-hi-back"
+          type="button"
+          aria-label="Back to contact options"
+          class="hidden items-center justify-center w-7 h-7 -ml-1.5 rounded-lg hover:opacity-75 cursor-pointer"
+          style="color: var(--muted);"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <h3 id="say-hi-title" class="font-serif-display text-xl font-normal" style="color: var(--ink);">
+          Get in touch
+        </h3>
+      </div>
       <button
         id="say-hi-close"
         type="button"
@@ -53,7 +66,157 @@ const topicChips = [
     </div>
 
     <div class="p-6 space-y-5">
-      <form id="say-hi-form" class="space-y-4">
+      <div id="say-hi-chooser" class="space-y-3">
+        <p class="text-xs leading-relaxed" style="color: var(--muted);">
+          Pick a time to talk, or drop me a note.
+        </p>
+
+        <div class="space-y-2.5">
+          <a
+            id="say-hi-consultation-link"
+            href={siteConfig.booking.consultation.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event={siteConfig.booking.consultation.eventPath}
+            data-track-title="Book: Free consultation"
+            class="contact-option-card-featured group flex items-start gap-3.5 rounded-xl p-3.5 sm:p-4"
+          >
+            <span
+              class="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center mt-0.5"
+              style="background-color: var(--accent-soft); color: var(--accent);"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="M12 14v4M10 16h4"></path>
+              </svg>
+            </span>
+            <span class="min-w-0 flex-1 block">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="text-sm font-medium" style="color: var(--ink);">{siteConfig.booking.consultation.title}</span>
+                <span class="font-mono-code text-[11px] font-medium px-1.5 py-0.5 rounded-md" style="background-color: var(--accent-soft); color: var(--accent);">
+                  {siteConfig.booking.consultation.duration}
+                </span>
+                <span class="font-mono-code text-[11px]" style="color: var(--subtle);">
+                  {siteConfig.booking.consultation.location}
+                </span>
+              </span>
+              <span class="block text-xs leading-relaxed mt-1" style="color: var(--muted);">
+                {siteConfig.booking.consultation.description}
+              </span>
+            </span>
+            <svg
+              class="w-4 h-4 shrink-0 mt-1 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="color: var(--accent);"
+              aria-hidden="true"
+            >
+              <path d="M7 17L17 7M7 7h10v10"/>
+            </svg>
+          </a>
+
+          <a
+            href={siteConfig.booking.coffee.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-event={siteConfig.booking.coffee.eventPath}
+            data-track-title="Book: Coffee chat"
+            class="contact-option-card group flex items-start gap-3.5 rounded-xl p-3.5 sm:p-4"
+          >
+            <span
+              class="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center mt-0.5"
+              style="background-color: var(--amber-soft); color: var(--amber);"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+            </span>
+            <span class="min-w-0 flex-1 block">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="text-sm font-medium" style="color: var(--ink);">{siteConfig.booking.coffee.title}</span>
+                <span class="font-mono-code text-[11px] font-medium px-1.5 py-0.5 rounded-md border" style="background-color: var(--surface); border-color: var(--border); color: var(--muted);">
+                  {siteConfig.booking.coffee.duration}
+                </span>
+                <span class="font-mono-code text-[11px]" style="color: var(--subtle);">
+                  {siteConfig.booking.coffee.location}
+                </span>
+              </span>
+              <span class="block text-xs leading-relaxed mt-1" style="color: var(--muted);">
+                {siteConfig.booking.coffee.description}
+              </span>
+            </span>
+            <svg
+              class="w-4 h-4 shrink-0 mt-1 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="color: var(--subtle);"
+              aria-hidden="true"
+            >
+              <path d="M7 17L17 7M7 7h10v10"/>
+            </svg>
+          </a>
+
+          <button
+            id="say-hi-choose-message"
+            type="button"
+            class="contact-option-card group w-full text-left flex items-start gap-3.5 rounded-xl p-3.5 sm:p-4 cursor-pointer"
+          >
+            <span
+              class="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center mt-0.5 border"
+              style="background-color: var(--surface); border-color: var(--border); color: var(--muted);"
+              aria-hidden="true"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M22 6l-10 7L2 6"></path>
+              </svg>
+            </span>
+            <span class="min-w-0 flex-1 block">
+              <span class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span class="text-sm font-medium" style="color: var(--ink);">Send a note</span>
+                <span class="font-mono-code text-[11px] font-medium px-1.5 py-0.5 rounded-md border" style="background-color: var(--surface); border-color: var(--border); color: var(--muted);">
+                  Email
+                </span>
+              </span>
+              <span class="block text-xs leading-relaxed mt-1" style="color: var(--muted);">
+                Speaking inquiries, feedback on a post, or a quick question.
+              </span>
+            </span>
+            <svg
+              class="w-4 h-4 shrink-0 mt-1 transition-transform duration-150 group-hover:translate-x-0.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="color: var(--subtle);"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <form id="say-hi-form" class="hidden space-y-4">
         <!-- Web3Forms native honeypot -->
         <input
           id="say-hi-botcheck"
@@ -257,8 +420,13 @@ const topicChips = [
 >
   (function () {
     const modal = document.getElementById('say-hi-modal');
+    const titleEl = document.getElementById('say-hi-title');
+    const backBtn = document.getElementById('say-hi-back');
     const closeBtn = document.getElementById('say-hi-close');
     const doneBtn = document.getElementById('say-hi-done');
+    const chooserEl = document.getElementById('say-hi-chooser');
+    const consultationLink = document.getElementById('say-hi-consultation-link');
+    const chooseMessageBtn = document.getElementById('say-hi-choose-message');
     const form = document.getElementById('say-hi-form');
     const successEl = document.getElementById('say-hi-success');
     const directFooter = document.getElementById('say-hi-direct-footer');
@@ -286,6 +454,52 @@ const topicChips = [
     let lastTrigger = null;
     let selectedTopic = '';
     let copyTimer = null;
+    let prevBodyOverflow = '';
+
+    function trackEvent(path, title) {
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({
+          path: path,
+          title: title || path,
+          event: true,
+        });
+      }
+    }
+
+    function setView(view) {
+      const isChooser = view === 'chooser';
+      const isMessage = view === 'message';
+      const isSuccess = view === 'success';
+
+      if (chooserEl) chooserEl.classList.toggle('hidden', !isChooser);
+      if (form) form.classList.toggle('hidden', !isMessage);
+      if (successEl) successEl.classList.toggle('hidden', !isSuccess);
+      if (directFooter) directFooter.classList.toggle('hidden', isSuccess);
+
+      if (backBtn) {
+        backBtn.classList.toggle('hidden', !isMessage);
+        backBtn.classList.toggle('inline-flex', isMessage);
+      }
+
+      if (titleEl) {
+        titleEl.textContent = isMessage ? 'Send a note' : 'Get in touch';
+      }
+    }
+
+    function getFocusableElements() {
+      if (!modal) return [];
+      const selector = [
+        'a[href]',
+        'button:not([disabled])',
+        'input:not([type="hidden"]):not([disabled])',
+        'textarea:not([disabled])',
+        'select:not([disabled])',
+        '[tabindex]:not([tabindex="-1"])',
+      ].join(',');
+      return Array.prototype.filter.call(modal.querySelectorAll(selector), function (el) {
+        return el.tabIndex >= 0 && el.getClientRects().length > 0 && !el.closest('.hidden');
+      });
+    }
 
     function syncPageContext() {
       if (pageTitleInput) pageTitleInput.value = document.title;
@@ -370,11 +584,18 @@ const topicChips = [
       );
     }
 
-    function openModal(triggerEl) {
+    function openModal(triggerEl, mode) {
       if (!modal) return;
       if (typeof window.closeMobileNavDrawer === 'function') {
         window.closeMobileNavDrawer();
       }
+      const wasHidden = modal.classList.contains('hidden');
+      const requestedMode =
+        mode ||
+        (triggerEl && triggerEl.getAttribute && triggerEl.getAttribute('data-open-say-hi')) ||
+        'chooser';
+      const nextView = requestedMode === 'message' ? 'message' : 'chooser';
+
       openedAt = Date.now();
       lastTrigger = triggerEl instanceof HTMLElement ? triggerEl : document.activeElement;
       syncPageContext();
@@ -382,21 +603,29 @@ const topicChips = [
       resetCopyState();
       setSubmitting(false);
 
+      if (wasHidden) {
+        prevBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+      }
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      if (form) form.classList.remove('hidden');
-      if (directFooter) directFooter.classList.remove('hidden');
-      if (successEl) successEl.classList.add('hidden');
+      setView(nextView);
 
       setTimeout(function () {
-        if (nameInput) nameInput.focus();
+        if (nextView === 'message') {
+          if (nameInput) nameInput.focus();
+        } else if (consultationLink) {
+          consultationLink.focus();
+        }
       }, 30);
     }
 
     function closeModal() {
-      if (!modal) return;
+      if (!modal || modal.classList.contains('hidden')) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      document.body.style.overflow = prevBodyOverflow;
       if (lastTrigger && typeof lastTrigger.focus === 'function') {
         lastTrigger.focus();
       }
@@ -407,8 +636,33 @@ const topicChips = [
 
     document.querySelectorAll('[data-open-say-hi]').forEach(function (el) {
       el.addEventListener('click', function () {
-        openModal(el);
+        openModal(el, el.getAttribute('data-open-say-hi'));
       });
+    });
+
+    if (chooseMessageBtn) {
+      chooseMessageBtn.addEventListener('click', function () {
+        hideError();
+        setView('message');
+        if (nameInput) nameInput.focus();
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener('click', function () {
+        hideError();
+        setView('chooser');
+        if (chooseMessageBtn) chooseMessageBtn.focus();
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      const target = e.target && e.target.closest ? e.target.closest('[data-track-event]') : null;
+      if (!target) return;
+      const eventPath = target.getAttribute('data-track-event');
+      if (eventPath) {
+        trackEvent(eventPath, target.getAttribute('data-track-title') || eventPath);
+      }
     });
 
     topicBtns.forEach(function (btn) {
@@ -465,8 +719,25 @@ const topicChips = [
     }
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
         closeModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getFocusableElements();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !modal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
 
@@ -523,9 +794,8 @@ const topicChips = [
           if (res.ok && data && data.success) {
             form.reset();
             setActiveTopic('');
-            form.classList.add('hidden');
-            if (directFooter) directFooter.classList.add('hidden');
-            if (successEl) successEl.classList.remove('hidden');
+            setView('success');
+            trackEvent('contact/message-sent', 'Contact: Message sent');
             return;
           }
 
