@@ -41,6 +41,7 @@ import { personJsonLd, siteConfig } from '../config/site';
           href={siteConfig.booking.consultation.url}
           target="_blank"
           rel="noopener noreferrer"
+          data-cal-embed-link={siteConfig.booking.consultation.calLink}
           data-track-event={siteConfig.booking.consultation.eventPath}
           data-track-title="Book: Free consultation"
           class="sleek-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 group"
@@ -75,7 +76,7 @@ import { personJsonLd, siteConfig } from '../config/site';
             </div>
           </div>
           <span class="inline-flex items-center gap-1 text-xs font-medium group-hover:underline" style="color: var(--accent);">
-            Book a consultation ↗
+            Book a consultation →
           </span>
         </a>
 
@@ -83,6 +84,7 @@ import { personJsonLd, siteConfig } from '../config/site';
           href={siteConfig.booking.coffee.url}
           target="_blank"
           rel="noopener noreferrer"
+          data-cal-embed-link={siteConfig.booking.coffee.calLink}
           data-track-event={siteConfig.booking.coffee.eventPath}
           data-track-title="Book: Coffee chat"
           class="sleek-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 group"
@@ -116,7 +118,7 @@ import { personJsonLd, siteConfig } from '../config/site';
             </div>
           </div>
           <span class="inline-flex items-center gap-1 text-xs font-medium transition-colors group-hover:text-[var(--accent)] group-hover:underline" style="color: var(--ink);">
-            Book a coffee chat ↗
+            Book a coffee chat →
           </span>
         </a>
 

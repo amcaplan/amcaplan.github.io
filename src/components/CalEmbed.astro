@@ -1,0 +1,165 @@
+---
+// Lazy-loads Cal.com's popup embed on demand so readers who never open
+// booking flows pay zero third-party script cost on initial page load.
+---
+
+<script is:inline>
+  (function () {
+    const CAL_ORIGIN = 'https://app.cal.com';
+    const CAL_EMBED_SRC = CAL_ORIGIN + '/embed/embed.js';
+    let initialized = false;
+    let scriptLoaded = false;
+    let loadFailed = false;
+    let activeTheme = '';
+    let pendingFallbackUrl = '';
+
+    function getSiteTheme() {
+      return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    }
+
+    function ensureCalStub() {
+      if (loadFailed) return false;
+      if (initialized) return true;
+
+      (function (C, A, L) {
+        const p = function (a, ar) {
+          a.q.push(ar);
+        };
+        const d = C.document;
+        C.Cal =
+          C.Cal ||
+          function () {
+            const cal = C.Cal;
+            const ar = arguments;
+            if (!cal.loaded) {
+              cal.ns = {};
+              cal.q = cal.q || [];
+              const script = d.createElement('script');
+              script.src = A;
+              script.async = true;
+              script.onerror = function () {
+                loadFailed = true;
+                if (pendingFallbackUrl) {
+                  const fallback = pendingFallbackUrl;
+                  pendingFallbackUrl = '';
+                  window.open(fallback, '_blank', 'noopener,noreferrer');
+                }
+              };
+              script.onload = function () {
+                scriptLoaded = true;
+                pendingFallbackUrl = '';
+              };
+              d.head.appendChild(script);
+              cal.loaded = true;
+            }
+            if (ar[0] === L) {
+              const api = function () {
+                p(api, arguments);
+              };
+              const namespace = ar[1];
+              api.q = api.q || [];
+              if (typeof namespace === 'string') {
+                cal.ns[namespace] = cal.ns[namespace] || api;
+                p(cal.ns[namespace], ar);
+                p(cal, ['initNamespace', namespace]);
+              } else {
+                p(cal, ar);
+              }
+              return;
+            }
+            p(cal, ar);
+          };
+      })(window, CAL_EMBED_SRC, 'init');
+
+      window.Cal('init', { origin: CAL_ORIGIN });
+      initialized = true;
+      return true;
+    }
+
+    function syncCalTheme(force) {
+      const theme = getSiteTheme();
+      if (!force && activeTheme === theme) return theme;
+      activeTheme = theme;
+      if (typeof window.Cal === 'function') {
+        window.Cal('ui', {
+          theme: theme,
+          hideEventTypeDetails: false,
+          layout: 'month_view',
+          cssVarsPerTheme: {
+            light: {
+              'cal-brand': '#C84B31',
+            },
+            dark: {
+              'cal-brand': '#EB7258',
+            },
+          },
+        });
+      }
+      return theme;
+    }
+
+    function preloadCalEmbed() {
+      if (!ensureCalStub()) return;
+      syncCalTheme(false);
+    }
+
+    function openCalEmbedModal(calLink, fallbackUrl) {
+      if (!calLink) {
+        if (fallbackUrl) window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (!ensureCalStub()) {
+        if (fallbackUrl) window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (!scriptLoaded) {
+        pendingFallbackUrl = fallbackUrl || '';
+      }
+      const theme = syncCalTheme(true);
+      window.Cal('modal', {
+        calLink: calLink,
+        config: {
+          layout: 'month_view',
+          theme: theme,
+        },
+      });
+    }
+
+    window.preloadCalEmbed = preloadCalEmbed;
+    window.openCalEmbedModal = openCalEmbedModal;
+
+    document.addEventListener(
+      'pointerenter',
+      function (e) {
+        const target =
+          e.target && e.target.closest ? e.target.closest('a[data-cal-embed-link]') : null;
+        if (target) preloadCalEmbed();
+      },
+      true,
+    );
+
+    document.addEventListener('focusin', function (e) {
+      const target =
+        e.target && e.target.closest ? e.target.closest('a[data-cal-embed-link]') : null;
+      if (target) preloadCalEmbed();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const link =
+        e.target && e.target.closest ? e.target.closest('a[data-cal-embed-link]') : null;
+      if (!link) return;
+
+      const calLink = link.getAttribute('data-cal-embed-link') || '';
+      if (!calLink || loadFailed) return;
+
+      e.preventDefault();
+      if (typeof window.closeSayHiModal === 'function') {
+        window.closeSayHiModal({ restoreFocus: false });
+      }
+      openCalEmbedModal(calLink, link.href);
+    });
+  })();
+</script>

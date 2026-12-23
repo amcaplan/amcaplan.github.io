@@ -77,6 +77,7 @@ const topicChips = [
             href={siteConfig.booking.consultation.url}
             target="_blank"
             rel="noopener noreferrer"
+            data-cal-embed-link={siteConfig.booking.consultation.calLink}
             data-track-event={siteConfig.booking.consultation.eventPath}
             data-track-title="Book: Free consultation"
             class="contact-option-card-featured group flex items-start gap-3.5 rounded-xl p-3.5 sm:p-4"
@@ -109,7 +110,7 @@ const topicChips = [
               </span>
             </span>
             <svg
-              class="w-4 h-4 shrink-0 mt-1 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              class="w-4 h-4 shrink-0 mt-1 transition-transform duration-150 group-hover:translate-x-0.5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -119,7 +120,7 @@ const topicChips = [
               style="color: var(--accent);"
               aria-hidden="true"
             >
-              <path d="M7 17L17 7M7 7h10v10"/>
+              <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
           </a>
 
@@ -127,6 +128,7 @@ const topicChips = [
             href={siteConfig.booking.coffee.url}
             target="_blank"
             rel="noopener noreferrer"
+            data-cal-embed-link={siteConfig.booking.coffee.calLink}
             data-track-event={siteConfig.booking.coffee.eventPath}
             data-track-title="Book: Coffee chat"
             class="contact-option-card group flex items-start gap-3.5 rounded-xl p-3.5 sm:p-4"
@@ -159,7 +161,7 @@ const topicChips = [
               </span>
             </span>
             <svg
-              class="w-4 h-4 shrink-0 mt-1 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              class="w-4 h-4 shrink-0 mt-1 transition-transform duration-150 group-hover:translate-x-0.5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -169,7 +171,7 @@ const topicChips = [
               style="color: var(--subtle);"
               aria-hidden="true"
             >
-              <path d="M7 17L17 7M7 7h10v10"/>
+              <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
           </a>
 
@@ -612,6 +614,10 @@ const topicChips = [
       modal.classList.add('flex');
       setView(nextView);
 
+      if (nextView === 'chooser' && typeof window.preloadCalEmbed === 'function') {
+        window.preloadCalEmbed();
+      }
+
       setTimeout(function () {
         if (nextView === 'message') {
           if (nameInput) nameInput.focus();
@@ -621,18 +627,20 @@ const topicChips = [
       }, 30);
     }
 
-    function closeModal() {
+    function closeModal(opts) {
       if (!modal || modal.classList.contains('hidden')) return;
+      const restoreFocus = !opts || opts.restoreFocus !== false;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = prevBodyOverflow;
-      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
         lastTrigger.focus();
       }
       lastTrigger = null;
     }
 
     window.openSayHiModal = openModal;
+    window.closeSayHiModal = closeModal;
 
     document.querySelectorAll('[data-open-say-hi]').forEach(function (el) {
       el.addEventListener('click', function () {

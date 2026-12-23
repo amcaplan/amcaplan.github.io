@@ -19,6 +19,7 @@ export const siteConfig = {
       location: 'Google Meet',
       description: 'Exploring AI workflows, custom tools, or advisory for your team.',
       url: 'https://cal.com/arielcaplan/free-consultation',
+      calLink: 'arielcaplan/free-consultation',
       eventPath: 'contact/book-free-consultation',
     },
     coffee: {
@@ -27,6 +28,7 @@ export const siteConfig = {
       location: 'Google Meet',
       description: 'Casual chat about AI, developer tools, writing, or what you’re building.',
       url: 'https://cal.com/arielcaplan/coffee',
+      calLink: 'arielcaplan/coffee',
       eventPath: 'contact/book-coffee-chat',
     },
   },
