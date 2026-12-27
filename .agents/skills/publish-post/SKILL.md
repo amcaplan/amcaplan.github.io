@@ -22,6 +22,7 @@ The slug is the Markdown filename without `.md`. Keep the file directly in `src/
 | --- | --- | --- |
 | Post | `src/content/posts/<slug>.md` | `/writing/<slug>/` |
 | Cover | `public/images/posts/<slug>.jpg` | `/images/posts/<slug>.jpg` |
+| Inline images | `public/images/posts/<slug>/<file>` | `/images/posts/<slug>/<file>` |
 | Writing index | `src/pages/writing/index.astro` | `/writing/` |
 | Atom feed | `src/pages/atom.xml.ts` | `/atom.xml` |
 
@@ -37,7 +38,7 @@ The `posts` schema is in `src/content.config.ts`. Copy this and fill it in. Leav
 ---
 title: "Post Title"
 date: "2026-12-14T12:00:00+02:00"
-description: "One or two sentences. Shown under the title, on the index and homepage cards, in the feed, and as the meta description."
+description: "Short one-line hook in third person. Shown under the title, on the index and homepage cards, in the feed, and as the meta description."
 tags: []
 featured: false
 coverImage: "/images/posts/post-title.jpg"
@@ -45,13 +46,13 @@ coverAlt: "Gouache illustration of a specific metaphorical scene, naming the obj
 ---
 ```
 
-The body is Markdown. Do not start it with a `# ` heading. `src/pages/writing/[slug].astro` renders `title` as the page H1, so a body heading would be a second one. Section headings are `##` and below. No current post opens with `# `; `speeding-up-a-simple-static-site-with-cloudinarys-help` opens with `##`.
+The body is Markdown. Do not start it with a `# ` heading. `src/pages/writing/[slug].astro` renders `title` as the page H1, so a body heading would be a second one. Section headings are `##` and below. Post titles and section headings use title case. No current post opens with `# `; `speeding-up-a-simple-static-site-with-cloudinarys-help` opens with `##`.
 
-GitHub-flavored Markdown is on by default (`markdown.gfm` in Astro, and `astro.config.mjs` does not set it to false). Footnotes render: a `[^id]` reference becomes a link, and the `[^id]:` definition is listed at the end of the article. `power-user-ai-under-2-a-day` and `what-should-a-junior-developer-work-on-first` use them. Fenced code is highlighted with Shiki (`github-light` / `github-dark-dimmed`). Inline images use site paths, such as `![alt](/images/...)`.
+GitHub-flavored Markdown is on by default (`markdown.gfm` in Astro, and `astro.config.mjs` does not set it to false). Footnotes render: a `[^id]` reference becomes a link, and the `[^id]:` definition is listed at the end of the article. `power-user-ai-under-2-a-day` and `what-should-a-junior-developer-work-on-first` use them. Fenced code is highlighted with Shiki (`github-light` / `github-dark-dimmed`). Inline images use site paths; see Inline images below.
 
-- **title** (string, required). The document `<title>` becomes `<title> — Ariel Caplan`.
+- **title** (string, required). Use title case. The document `<title>` becomes `<title> — Ariel Caplan`.
 - **date** (coerced to a Date, required). New posts use a full ISO 8601 timestamp with the Asia/Jerusalem offset in effect at local noon on that date. Noon is `+03:00` (IDT) from the Friday before the last Sunday of March through the day before the last Sunday of October, and `+02:00` (IST) on every other date. Put the clock at noon or later (`T12:00:00` in the template). The site formats the date with `toLocaleDateString` and no `timeZone`, and the year grouping on `/writing/` uses `getFullYear()` the same way. GitHub Actions builds in UTC, so a timestamp just after midnight in Jerusalem falls on the previous UTC calendar day (and can land in the previous year). On a UTC build, `2016-01-04T00:04:10+02:00` displays as January 3, 2016. Older posts are a bad template: some are date-only (`2014-05-01`), some use US Eastern (`-04:00` / `-05:00`), and at least one December post carries `+03:00` (`git-commit-message-anti-patterns`).
-- **description** (string, default `""`). Write one. An empty description is omitted on the page, and the meta description falls back to `<title> — Ariel Caplan`.
+- **description** (string, default `""`). Write a short one-line hook in third person, matching the voice of `arrivederci-river-hello-hallel`, `power-user-ai-under-2-a-day`, and `babys-first-keynote`. Do not write a multi-sentence summary, and do not use first person. An empty description is omitted on the page, and the meta description falls back to `<title> — Ariel Caplan`.
 - **tags** (string array, default `[]`). The post page and `/writing/` do not render tags. They are copied into `/site-index.json`. Leave `[]` unless Ariel names tags.
 - **featured** (boolean, default `false`). Leave `false`. Post templates do not read this flag. Homepage placement is `featuredOrder` in `src/pages/index.astro`, below.
 - **coverImage** (optional site path). Every current post sets it. The value is the public URL (`/images/posts/<slug>.jpg`), not the `public/` filesystem path. Without it, the post page omits the image, the `/writing/` row omits the thumbnail, the homepage card falls back to a plain title block, and social previews use the fallback below.
@@ -73,6 +74,16 @@ Default for a new cover: a metaphorical gouache illustration (cobalt, coral, gol
 > Gouache Bauhaus studio still life where translucent cobalt triangle, coral circle, and marigold square frames channel glass marbles and paper cutouts beneath a balanced hanging kinetic mobile
 
 Open Graph and Twitter Card images are `coverImage`. `src/pages/writing/[slug].astro` passes `post.data.coverImage || '/images/hero-gouache.jpg'`, and `BaseLayout` uses `/images/hero-gouache.jpg` when no image is passed. That hero is the fallback when a post has no cover.
+
+## Inline images
+
+Keep the cover at `public/images/posts/<slug>.jpg`. Put screenshots and other body images in a folder named for the slug: `public/images/posts/<slug>/<file>`. Reference them in Markdown as `/images/posts/<slug>/<file>`.
+
+`arrivederci-river-hello-hallel` is the current example. Its screenshots live in `public/images/posts/arrivederci-river-hello-hallel/` and the body links them as `/images/posts/arrivederci-river-hello-hallel/screenshot-2026-12-17-at-20-31-00.png` (and the other files in that folder). Write a specific `alt`. That post also puts an italic caption on the line after some images.
+
+Older posts sometimes point at files directly under `public/images/` (`/images/activation_energy.svg` in `make-it-easy-to-do-the-right-thing`). New inline images use the slug folder.
+
+Body images on the post page are in `[data-lightbox-scope]`, so `src/components/ImageLightbox.astro` makes them expandable.
 
 ## Homepage
 
@@ -119,9 +130,10 @@ The `github-pages` environment URL in the deploy job is the Pages URL. The publi
 - Ariel has explicitly approved this post before it merges to `master`.
 - Asked Ariel whether this post should be on the homepage, and which current `featuredOrder` slug to swap out. `src/pages/index.astro` is unchanged until he names one. `featured` stays `false`.
 - `src/content/posts/<slug>.md` is kebab-case, flat, and unique. The URL will be `/writing/<slug>/`.
-- Front matter matches the schema. The date is ISO 8601 with the Asia/Jerusalem offset for local noon on that day, and the clock is noon or later, so the UTC build shows the intended day.
-- The body does not open with a `# ` heading. Footnote references have matching definitions.
-- Description is a real sentence. `tags` is `[]` unless Ariel named tags. `legacyPath` is absent unless this preserves an old Octopress URL, in which case `src/config/legacy-redirects.ts` has the same path.
+- Front matter matches the schema. Title uses title case. The date is ISO 8601 with the Asia/Jerusalem offset for local noon on that day, and the clock is noon or later, so the UTC build shows the intended day.
+- The body does not open with a `# ` heading. Section headings use title case. Footnote references have matching definitions.
+- Description is a short one-line hook in third person, not a multi-sentence summary. `tags` is `[]` unless Ariel named tags. `legacyPath` is absent unless this preserves an old Octopress URL, in which case `src/config/legacy-redirects.ts` has the same path.
 - `public/images/posts/<slug>.jpg` is a 1200×669 JPEG, subject centered, file size in line with the other covers (about 84–390 KB). `coverImage` and `coverAlt` match it. A new cover is metaphorical gouache with no text unless Ariel asked otherwise.
+- Inline images, if any, live at `public/images/posts/<slug>/<file>` and are linked as `/images/posts/<slug>/<file>`.
 - `npm run build` succeeds. Preview shows the post, the index row, the image, and working body links.
 - After the approved merge, the Pages workflow is green and the live URLs above are right.
